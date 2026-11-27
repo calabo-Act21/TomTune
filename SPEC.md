@@ -7,6 +7,7 @@ Les parcours et la direction visuelle sont validés. Cette version fixe le péri
 - [Visuels validés et index des variantes](docs/visuels/INDEX.md) pour les images de kit et de tom.
 - [Mission du lot 1 Android](docs/lot1/LOT-1.md) pour le périmètre, les valeurs initiales et la validation debug.
 - [Mission du lot 0](docs/lot0/LOT-0.md) pour l’écran à construire et les essais.
+- [Complément mesure modale du lot 2–3](docs/lot2-3/MESURE-MODALE.md) pour la prochaine comparaison Android près des vis et l’évolution des conseils après validation acoustique.
 
 - [Lot 1.1 Android](docs/lot1.1/LOT-1.1.md) et [charte de départ](docs/lot1.1/CHARTE.md) pour l’accueil et la fiche fût.
 
@@ -66,6 +67,14 @@ Le [prototype filaire](docs/maquettes/TomTune-maquettes.html) fixe l’enchaîne
 - **V11-04.** Le lot 1.1 fixe une charte commune pour fond, titres, commandes et états, et laisse la finition des écrans de mesure aux lots qui les introduisent. Consulter le [brief Android](docs/lot1.1/LOT-1.1.md) pour périmètre et critères.
 
 ## 3. Audio et accordage
+
+### Complément du 27 novembre 2026 — mesure modale et ordre produit
+
+Le [complément de mesure modale](docs/lot2-3/MESURE-MODALE.md) précise la prochaine itération du lot 2–3 après l’[essai du floor tom 14″](docs/lot2-3/ESSAI-FLOOR14-2026-11-26.md). Le prochain jalon prévu compare en debug l’estimateur actuel à un candidat sur le même PCM : diagnostic des coups, trajectoires spectrales à dérive bornée et identification d’une même famille de mode par peau et par tour. La répétabilité seule ne prouve pas l’identité du mode. La bande locale 55–900 Hz, les seuils de stabilité et l’avancement manuel par « Suivant » restent les points de comparaison. La mesure centrale et les références enregistrées sont préservées pendant ce diagnostic.
+
+Le [rapport du diagnostic Android](docs/lot2-3/DIAGNOSTIC-MODAL-2026-11-27.md) décrit le candidat implémenté, les hypothèses figées et les vérifications injectées. La recette acoustique et l’activation produit restent en attente ; le parcours courant continue d’utiliser l’estimateur A.
+
+Après validation acoustique de la mesure locale, l’ordre produit devient **égaliser chaque peau avec un repère temporaire mesuré sur cette peau, puis vérifier la hauteur du fût entier avec les deux peaux libres**. Les sections D et E du complément définissent cette évolution et le futur plan de correction par passes ; elles feront évoluer ACC-02, ACC-03 et les conseils décrits ci-dessous lors de leur mise en service. Les coefficients ×1,50 et ×1,85 restent des indications de réglage global et ne déterminent pas le mode acoustique. Distinguer stabilité d’une vis, tolérance d’égalisation entre vis et plage musicale du fût. Le plan par passes et les fractions de tour ne font pas partie du premier jalon de diagnostic. Ces évolutions sont spécifiées, pas encore implémentées ni validées sur le tom.
 
 ### Capture, choix de fréquence et stabilité
 

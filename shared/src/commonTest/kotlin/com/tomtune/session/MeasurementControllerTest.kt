@@ -1,6 +1,8 @@
 package com.tomtune.session
 
 import com.tomtune.contracts.*
+import com.tomtune.audio.*
+import com.tomtune.tuning.lugAnalysisParameters
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.*
 import kotlin.test.*
@@ -61,6 +63,48 @@ class MeasurementControllerTest {
         assertEquals(before + 1, releases)
         assertEquals(CaptureIssue.Overrun, controller.state.value.issue)
         runCurrent()
+        controller.dispose()
+    }
+    @Test fun modalCommandsAndCaptureGenerationsKeepFamilyButNeverAnOldLugSeries() = runTest {
+        val lines = mutableListOf<String>()
+        var modal = ModalDisplay()
+        var tick = 0L
+        val controller = MeasurementController({}, StandardTestDispatcher(testScheduler),
+            diagnosticTrace = { _, detail -> lines.add(detail) }, diagnosticClockNanos = { ++tick * 1000 },
+            enableModalDiagnostic = true, onModal = { _, value -> modal = value })
+        lateinit var sink: PcmSink
+        var frame = 0L
+        fun start(context: String, lug: Int) {
+            frame = 0
+            controller.start(lugAnalysisParameters(), context, lug) { sink = it }
+        }
+        suspend fun strike(position: ModalPosition) {
+            repeat(200) { offset ->
+                sink.onPcm(PcmBlock(ModalPcmFixture.block(position, offset * 80, 80, 8000), 8000, frame))
+                frame += 80; runCurrent()
+            }
+        }
+        start("batter:1", 0)
+        for (position in ModalPosition.entries.take(3)) {
+            controller.debugCommand(position.name.lowercase()); runCurrent()
+            repeat(3) { strike(position) }
+        }
+        controller.debugCommand("measure"); runCurrent()
+        assertNotNull(modal.familyHz)
+        repeat(3) { strike(ModalPosition.MEASURE) }
+        assertTrue(modal.ready)
+        val stale = sink
+        start("batter:1", 1)
+        stale.onPcm(attack()); stale.onIssue(CaptureIssue.Interrupted)
+        controller.debugCommand("cue"); runCurrent()
+        assertNotNull(modal.familyHz); assertEquals(0, modal.count); assertFalse(modal.ready)
+        assertTrue(controller.state.value.listening)
+        start("resonant:1", 0)
+        controller.debugCommand("cue"); runCurrent()
+        assertNull(modal.familyHz)
+        assertEquals(listOf(0, 0, 0), modal.preparationCounts)
+        assertTrue(lines.any { "ACQ Command command=cue" in it })
+        assertFalse(lines.any { "QueueOverflow" in it })
         controller.dispose()
     }
     private fun attack() = PcmBlock(FloatArray(12000) { i ->

@@ -135,4 +135,24 @@
     <string name="tune_stable">✓ Medición estable · %1$s Hz</string>
     <string name="tune_previous_stable">Última medición estable · %1$s Hz</string>
     <string name="tune_detected_previous">Golpe captado · se muestra la lectura anterior</string>
+  <string name="modal_title">Diagnóstico modal A/B</string>
+  <string name="modal_help">A controla Siguiente. B es experimental. Mantén apagado el parche opuesto, también durante la preparación en el centro. Prepara al menos 3 golpes comparables por posición y selecciona Comparar.</string>
+  <string name="modal_counts">Preparación · borde 1: %1$d · borde 2: %2$d · centro: %3$d</string>
+  <string name="modal_edge1">Preparar · borde posición 1</string>
+  <string name="modal_edge2">Preparar · borde posición 2</string>
+  <string name="modal_center">Preparar · centro, parche opuesto apagado</string>
+  <string name="modal_measure">Comparar cerca de un tornillo</string>
+  <string name="modal_family">Familia medida · %1$s Hz</string>
+  <string name="modal_low">B · señal débil o ruidosa</string>
+  <string name="modal_clipped">B · señal saturada</string>
+  <string name="modal_lost">B · trayectoria perdida</string>
+  <string name="modal_competing">B · resonancias en competencia</string>
+  <string name="modal_preparation">B · preparación o identificación incompleta</string>
+  <string name="modal_missing">B · familia seguida ausente</string>
+  <string name="modal_stable">B · medición estable</string>
+  <string name="modal_stable_value">B · estable: %1$s Hz</string>
+  <string name="modal_previous">B · estabilidad anterior: %1$s Hz · decisión no disponible</string>
+  <string name="modal_reset">Reiniciar preparación</string>
+  <string name="modal_top">Golpea %1$d / 10</string>
+  <string name="modal_silence">Silencio</string>
 </resources>

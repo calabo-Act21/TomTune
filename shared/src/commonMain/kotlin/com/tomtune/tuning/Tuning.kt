@@ -1,6 +1,7 @@
 package com.tomtune.tuning
 
 import com.tomtune.audio.AnalysisParameters
+import com.tomtune.audio.ModalDisplay
 import com.tomtune.contracts.*
 import com.tomtune.kit.*
 import com.tomtune.session.MeasurementController
@@ -70,6 +71,7 @@ data class TuningState(
     val stableHz: Double? = null, val readyForNext: Boolean = false,
     val listening: Boolean = false, val issue: CaptureIssue? = null,
     val abandonDialog: Boolean = false, val saving: Boolean = false, val writeFailed: Boolean = false,
+    val modal: ModalDisplay? = null,
 ) {
     val localTarget get() = targetHz * if (head == Head.BATTER) profile.batter else profile.resonant
     val needsCorrection get() = centerHz?.let { abs(cents(it, targetHz)) > profile.globalToleranceCents } == true
@@ -83,6 +85,8 @@ class TuningController(
     analysisDispatcher: CoroutineDispatcher = Dispatchers.Default,
     private val trace: (String) -> Unit = {},
     diagnosticComparison: Boolean = false,
+    private val modalDiagnostic: Boolean = false,
+    diagnosticClockNanos: () -> Long = { 0L },
 ) {
     private val mutable = MutableStateFlow<TuningState?>(null)
     private fun update(value: TuningState?) {
@@ -96,13 +100,20 @@ class TuningController(
     }
     val state = mutable.asStateFlow()
     private var serial = 0L
+    private var modalCycle = 0L
     private var generation = -1L
     internal val captureGeneration get() = generation
     private val series = StrikeSeries()
     private val pending = mutableSetOf<Long>()
     private var lastDetected = Long.MIN_VALUE
     private val measurement = MeasurementController(source::stop, analysisDispatcher,
-        diagnosticTrace = if (diagnosticComparison) { id, detail -> trace("generation=$id $detail") } else null) { id, event ->
+        diagnosticTrace = if (diagnosticComparison) { id, detail -> trace("generation=$id $detail") } else null,
+        diagnosticClockNanos = diagnosticClockNanos, enableModalDiagnostic = modalDiagnostic,
+        onModal = { id, value -> scope.launch {
+            val current = mutable.value
+            if (id == generation && current?.listening == true && current.stage == TuningStage.LUGS)
+                update(current.copy(modal = value))
+        } }) { id, event ->
         scope.launch { acceptEvent(id, event) }
     }
     init {
@@ -113,7 +124,8 @@ class TuningController(
                     measurement.releaseAfterIssue()
                     resetSeries()
                     update(mutable.value?.copy(listening = false, issue = m.issue,
-                        feedback = Feedback.WAITING, provisionalHz = null, seriesCount = 0, readyForNext = false))
+                        feedback = Feedback.WAITING, provisionalHz = null, seriesCount = 0, readyForNext = false,
+                        modal = mutable.value?.modal?.copy(hz = null, ready = false, count = 0)))
                 }
             }
         }
@@ -153,10 +165,11 @@ class TuningController(
         if (s.saving || s.abandonDialog || s.stage !in listOf(TuningStage.LUGS, TuningStage.CENTER) || s.centerHz != null) return
         resetSeries()
         update(s.copy(listening = true, issue = null, feedback = Feedback.WAITING,
-            provisionalHz = null, seriesCount = 0, rejection = null, readyForNext = false))
+            provisionalHz = null, seriesCount = 0, rejection = null, readyForNext = false,
+            modal = s.modal?.copy(hz = null, stableHz = null, ready = false, count = 0)))
         val params = if (s.stage == TuningStage.CENTER) AnalysisParameters(minHz = 35.0, maxHz = 550.0)
             else lugAnalysisParameters()
-        generation = measurement.start(params, source::start)
+        generation = measurement.start(params, "${s.sessionId}:${s.head}:${s.pass}:$modalCycle", s.lug, source::start)
         log("CaptureStart minHz=${params.minHz} maxHz=${params.maxHz} onsetRms=${params.onsetRms}")
     }
     /** Generation belongs to the capture started for this exact selected step. */
@@ -213,6 +226,12 @@ class TuningController(
         arm()
     }
     fun debugMarker(detail: String) { log("MARK $detail") }
+    fun debugDiagnostic(command: String) {
+        val s = mutable.value ?: return
+        if (command == "cue") log("ACQ CueReceipt active=${s.listening} stage=${s.stage}")
+        if (s.stage != TuningStage.LUGS || !s.listening || s.abandonDialog) return
+        if (command == "cue" || modalDiagnostic) measurement.debugCommand(command)
+    }
 
     fun nextLug() {
         val s = mutable.value ?: return
@@ -242,7 +261,8 @@ class TuningController(
         if (s.stage != TuningStage.ADVICE) return
         stop()
         update(s.copy(stage = TuningStage.LUGS, pass = s.pass + 1, lug = 0,
-            measurements = emptyMap(), lastConfirmed = null, stableHz = null, readyForNext = false, listening = false))
+            measurements = emptyMap(), lastConfirmed = null, stableHz = null, readyForNext = false, listening = false,
+            modal = if (modalDiagnostic) ModalDisplay() else null))
         arm()
     }
     fun nextHead() {
@@ -250,7 +270,8 @@ class TuningController(
         if (s.stage != TuningStage.ADVICE) return
         stop()
         update(s.copy(stage = if (s.head == Head.BATTER) TuningStage.LUGS else TuningStage.CENTER,
-            head = Head.RESONANT, pass = 1, lug = 0, measurements = emptyMap(), lastConfirmed = null, stableHz = null, readyForNext = false, listening = false))
+            head = Head.RESONANT, pass = 1, lug = 0, measurements = emptyMap(), lastConfirmed = null, stableHz = null, readyForNext = false, listening = false,
+            modal = if (modalDiagnostic) ModalDisplay() else null))
         arm()
     }
     fun remeasureCenter() {
@@ -262,8 +283,10 @@ class TuningController(
         val s = mutable.value ?: return
         if (s.stage != TuningStage.CENTER || s.centerHz == null || s.saving) return
         stop()
+        modalCycle++
         update(s.copy(stage = TuningStage.LUGS, head = Head.BATTER, pass = 1, lug = 0,
-            measurements = emptyMap(), lastConfirmed = null, stableHz = null, readyForNext = false, centerHz = null, listening = false))
+            measurements = emptyMap(), lastConfirmed = null, stableHz = null, readyForNext = false, centerHz = null, listening = false,
+            modal = if (modalDiagnostic) ModalDisplay() else null))
         arm()
     }
     fun interrupt() {
@@ -271,7 +294,8 @@ class TuningController(
         if (!s.listening) return
         stop()
         update(s.copy(listening = false, issue = CaptureIssue.Interrupted, feedback = Feedback.WAITING,
-            provisionalHz = null, seriesCount = 0, readyForNext = false))
+            provisionalHz = null, seriesCount = 0, readyForNext = false,
+            modal = s.modal?.copy(hz = null, ready = false, count = 0)))
     }
     fun resume() { if (mutable.value?.listening == false) arm() }
     fun requestAbandon() {

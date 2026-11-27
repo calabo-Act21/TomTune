@@ -21,6 +21,8 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.tomtune.app.resources.*
+import com.tomtune.audio.ModalPosition
+import com.tomtune.audio.ModalRejection
 import com.tomtune.contracts.CaptureIssue
 import com.tomtune.kit.*
 import com.tomtune.tuning.*
@@ -76,6 +78,7 @@ fun TuningScreen(s: TuningState, controller: TuningController,
                     Text(stringResource(if (s.stage == TuningStage.ADVICE) Res.string.tune_advice_help else
                         if (s.head == Head.BATTER) Res.string.tune_batter_help else Res.string.tune_resonant_help))
                     Text(stringResource(Res.string.tune_progress, s.measurements.size, s.drum.lugs!!))
+                    if (s.stage == TuningStage.LUGS && s.modal != null) ModalPanel(s, controller)
                     if (s.stage == TuningStage.ADVICE) {
                         s.measurements.toSortedMap().forEach { (index, hz) ->
                             val a = advice(hz, s.localTarget, s.profile.localToleranceCents)
@@ -257,6 +260,40 @@ fun LugDiagram(s: TuningState, select: (Int) -> Unit,
                         drawPath(arrow, color)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModalPanel(s: TuningState, controller: TuningController) {
+    val m = s.modal ?: return
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(Res.string.modal_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(Res.string.modal_help))
+            Text(stringResource(Res.string.modal_counts, m.preparationCounts[0], m.preparationCounts[1], m.preparationCounts[2]))
+            listOf(ModalPosition.EDGE1 to Res.string.modal_edge1, ModalPosition.EDGE2 to Res.string.modal_edge2,
+                ModalPosition.CENTER to Res.string.modal_center, ModalPosition.MEASURE to Res.string.modal_measure).forEach { (position, label) ->
+                OutlinedButton(onClick = { controller.debugDiagnostic(position.name.lowercase()) },
+                    enabled = s.listening && !s.abandonDialog, modifier = Modifier.fillMaxWidth()) {
+                    Text((if (m.position == position) "● " else "") + stringResource(label))
+                }
+            }
+            m.familyHz?.let { Text(stringResource(Res.string.modal_family, formatHz(it))) }
+            m.hz?.let { Text("B · ${formatHz(it)} Hz · ${m.count}") }
+            Text(stringResource(when (m.rejection) {
+                ModalRejection.LOW_SIGNAL -> Res.string.modal_low
+                ModalRejection.SATURATION -> Res.string.modal_clipped
+                ModalRejection.TRAJECTORY_LOST -> Res.string.modal_lost
+                ModalRejection.COMPETING_MODES -> Res.string.modal_competing
+                ModalRejection.PREPARATION -> Res.string.modal_preparation
+                ModalRejection.FAMILY_MISSING -> Res.string.modal_missing
+                null -> if (m.ready) Res.string.modal_stable else Res.string.provisional
+            }))
+            m.stableHz?.let { Text(stringResource(if (m.ready) Res.string.modal_stable_value else Res.string.modal_previous, formatHz(it))) }
+            TextButton(onClick = { controller.debugDiagnostic("reset_family") }, enabled = s.listening && !s.abandonDialog) {
+                Text(stringResource(Res.string.modal_reset))
             }
         }
     }

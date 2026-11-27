@@ -1,5 +1,9 @@
 # TomTune — Accordage complet d’un tom sur Android
 
+**Diagnostic préparé le 27 novembre 2026 :** le prompt modal a ensuite été exécuté à la demande du propriétaire. Voir le [rapport d’implémentation](DIAGNOSTIC-MODAL-2026-11-27.md) et la [recette Pixel préparée](RECETTE-MODALE-ANDROID.md). B reste en diagnostic ; aucun nouvel essai physique ni activation produit.
+
+**Complément du 27 novembre 2026 :** [MESURE-MODALE.md](MESURE-MODALE.md) précise le prochain jalon après l’[essai du floor tom 14″](ESSAI-FLOOR14-2026-11-26.md), sur `codex/lot2-3-android`, avec `b1ca438` comme point de comparaison. Le jalon prévu est une comparaison debug sur le même PCM entre l’estimateur actuel et un candidat suivant une famille de mode autour de la peau, avec diagnostic de l’acquisition et recette locale sur le Pixel. Garder « Suivant » manuel. La mesure centrale, les kits et les références enregistrées sont préservés pendant ce diagnostic. Les sections D et E définissent l’évolution produit après validation acoustique : égaliser chaque peau, puis vérifier la hauteur globale ; les conseils par passes sont un travail ultérieur. Les prompts conservés dans les documents décrivent des interventions à lancer séparément ; leur ajout à la documentation ne vaut pas exécution.
+
 **Correctif du 25 novembre 2026 :** la révision en fin de document prévaut pour la mesure près d’une vis : confirmation sur place, avancement par « Suivant » sur les deux peaux et recette physique locale de dix coups. Le reste du parcours déjà livré n’est pas réouvert par ce correctif.
 
 Brief et prompt Codex pour une seule livraison. Le lot regroupe la mesure et le guidage prévus aux lots 2 et 3 de la spec v0.7. La validation du lot 1.1A sur le téléphone est acquise d’après le propriétaire. Le point de départ vérifié est `main` au commit `177cefdb9226731f0deffd9cf45e299189626566`. [Commit de fusion](https://github.com/calabo-Act21/TomTune/commit/177cefdb9226731f0deffd9cf45e299189626566)

@@ -20,6 +20,7 @@ data class AnalysisParameters(
 class TomStrikeAnalyzer(private val parameters: AnalysisParameters = AnalysisParameters(),
     private val diagnostic: ((ImpactDiagnostic) -> Unit)? = null,
     private val onset: ((OnsetDiagnostic) -> Unit)? = null,
+    private val captureDiagnostic: ((CaptureHop) -> Unit)? = null,
 ) : StrikeAnalyzer {
     private var rate = 0
     private var nextFrame = 0L
@@ -51,8 +52,13 @@ class TomStrikeAnalyzer(private val parameters: AnalysisParameters = AnalysisPar
             if (frame.size >= hop) {
                 val rms = sqrt(frame.sumOf { it.toDouble() * it } / frame.size)
                 val since = (nextFrame - lastOnset).toDouble() / rate
+                val wasArmed = armed
+                val beforeNoise = noise
+                val beforeEnvelope = envelope
+                var triggered = false
                 if (!armed && pending == null && since >= parameters.rearmSeconds && rms < 0.010) armed = true
                 if (armed && pending == null && rms > parameters.onsetRms && rms > noise * parameters.noiseRatio && rms > envelope * 2.2) {
+                    triggered = true
                     id++; onsetFrame = nextFrame - frame.size; lastOnset = onsetFrame
                     pending = ArrayList<Float>().also { it.addAll(frame) }
                     armed = false
@@ -60,6 +66,18 @@ class TomStrikeAnalyzer(private val parameters: AnalysisParameters = AnalysisPar
                         frame.maxOf { abs(it.toDouble()) }, noise, envelope))
                     events.add(StrikeEvent.Detected(id, nextFrame.toDouble() / rate))
                 }
+                captureDiagnostic?.invoke(CaptureHop(nextFrame - frame.size, nextFrame, rate, rms,
+                    frame.maxOf { abs(it.toDouble()) }, frame.count { abs(it) >= parameters.clippingLevel }.toDouble() / frame.size,
+                    beforeNoise, beforeEnvelope, wasArmed, armed, when {
+                        triggered -> "triggered"
+                        pending != null -> "capture_pending"
+                        !armed && since < parameters.rearmSeconds -> "refractory"
+                        !armed -> "await_quiet"
+                        rms <= parameters.onsetRms -> "absolute_threshold"
+                        rms <= beforeNoise * parameters.noiseRatio -> "noise_threshold"
+                        rms <= beforeEnvelope * 2.2 -> "envelope_threshold"
+                        else -> "ready"
+                    }))
                 if (rms < parameters.onsetRms && pending == null) noise = noise * 0.97 + rms * 0.03
                 envelope = max(rms, envelope * 0.88)
                 frame.clear()
@@ -80,8 +98,6 @@ class TomStrikeAnalyzer(private val parameters: AnalysisParameters = AnalysisPar
         else StrikeEvent.Rejected(id, nextFrame.toDouble() / rate, RejectionReason.TooShort))
     }
 
-    private data class Peak(val hz: Double, val power: Double)
-    private data class Spectrum(val peaks: List<Peak>, val concentration: Double, val observed: List<Peak> = peaks)
     /** Debug comparison only: identical capture boundary for all configurations, no onset detector. */
     internal fun evaluateImpact(samples: List<Float>, sampleRate: Int, startFrame: Long, strikeId: Long): StrikeEvent {
         rate = sampleRate; onsetFrame = startFrame; id = strikeId
@@ -94,7 +110,7 @@ class TomStrikeAnalyzer(private val parameters: AnalysisParameters = AnalysisPar
         if (diagnostic == null && clipped > parameters.clippingFraction)
             return StrikeEvent.Rejected(id, time, RejectionReason.Clipped)
         val starts = listOf(0.020, 0.084, 0.148)
-        val windows = starts.map { spectrum(samples, it) }
+        val windows = starts.map { SpectralPeakExtractor.spectrum(samples, rate, it, parameters, diagnostic != null) }
         val tracks = windows.first().peaks.mapNotNull { peak ->
             val matches = windows.map { window -> window.peaks.minByOrNull { abs(1200 * log2(it.hz / peak.hz)) } }
             if (matches.any { it == null || abs(1200 * log2(it.hz / peak.hz)) > 35 }) null
@@ -115,7 +131,7 @@ class TomStrikeAnalyzer(private val parameters: AnalysisParameters = AnalysisPar
                     attack.maxOfOrNull { abs(it.toDouble()) } ?: 0.0, clipped,
                     windows.mapIndexed { index, w -> DiagnosticWindow(starts[index], w.concentration,
                         w.observed.map { p -> DiagnosticPeak(p.hz, p.power,
-                            10 * log10(p.power / w.observed.maxOf { it.power }), p in w.peaks) }) },
+                            10 * log10(p.power / w.observed.maxOf { it.power }), p in w.peaks, p.noiseRatio, p.bandFraction, p.widthHz) }) },
                     seeds.map { hz ->
                         val matches = windows.map { w -> w.observed.minByOrNull { abs(1200 * log2(it.hz / hz)) }
                             ?.takeIf { abs(1200 * log2(it.hz / hz)) <= 35 } }
@@ -158,83 +174,4 @@ class TomStrikeAnalyzer(private val parameters: AnalysisParameters = AnalysisPar
         return complete(StrikeEvent.Estimate(id, time, hz, windows.minOf { it.concentration }.coerceIn(0.0, 1.0)))
     }
 
-    private fun spectrum(samples: List<Float>, start: Double): Spectrum {
-        // 128 ms Hann windows resampled to 8 kHz; 4096-point zero-padded FFT.
-        val size = 4096
-        val re = DoubleArray(size); val im = DoubleArray(size)
-        var signalPower = 0.0
-        // Low-pass before decimation: prevent high capture-rate partials folding into the band.
-        val radius = ceil(rate / 8000.0 * 8).toInt()
-        val cutoff = 1600.0 / rate
-        val filter = DoubleArray(radius * 2 + 1) { tap ->
-            val x = tap - radius
-            val sinc = if (x == 0) 2 * cutoff else sin(2 * PI * cutoff * x) / (PI * x)
-            sinc * (0.54 + 0.46 * cos(PI * x / radius))
-        }
-        val filterSum = filter.sum()
-        for (i in 0 until 1024) {
-            val position = (start + i / 8000.0) * rate
-            val j = position.toInt()
-            val fraction = position - j
-            var filtered = 0.0
-            for (tap in filter.indices) {
-                val at = j + tap - radius
-                val a = samples.getOrElse(at) { 0f }.toDouble()
-                val b = samples.getOrElse(at + 1) { 0f }.toDouble()
-                filtered += (a + (b - a) * fraction) * filter[tap]
-            }
-            re[i] = filtered / filterSum * (0.5 - 0.5 * cos(2 * PI * i / 1023))
-            signalPower += re[i] * re[i]
-        }
-        if (signalPower < 0.00001) return Spectrum(emptyList(), 0.0)
-        fft(re, im)
-        val power = DoubleArray(size / 2) { re[it] * re[it] + im[it] * im[it] }
-        val lo = (parameters.minHz * size / 8000).toInt().coerceAtLeast(2)
-        val hi = (parameters.maxHz * size / 8000).toInt().coerceAtMost(power.size - 2)
-        val maximum = (lo..hi).maxOf { power[it] }
-        val local = (lo..hi).filter { power[it] > power[it - 1] && power[it] >= power[it + 1] && power[it] > maximum * 0.035 }
-        fun peaksAt(bins: List<Int>) = bins.map { bin ->
-            val left = ln(power[bin - 1].coerceAtLeast(1e-30)); val middle = ln(power[bin].coerceAtLeast(1e-30)); val right = ln(power[bin + 1].coerceAtLeast(1e-30))
-            val shift = (0.5 * (left - right) / (left - 2 * middle + right)).coerceIn(-0.5, 0.5)
-            Peak((bin + shift) * 8000 / size, power[bin])
-        }
-        val peaks = peaksAt(local.sortedByDescending { power[it] }.take(6))
-        // Debug-only lower floor reveals peaks discarded by production's -14.56 dB cutoff.
-        // It does not feed concentration, eligibility, frequency choice or stability.
-        val observed = if (diagnostic == null) peaks else peaksAt((lo..hi).filter {
-            power[it] > power[it - 1] && power[it] >= power[it + 1] && power[it] > maximum * .001
-        }.sortedByDescending { power[it] }.take(12))
-        val covered = BooleanArray(power.size)
-        local.sortedByDescending { power[it] }.take(6).forEach { bin -> for (j in (bin - 4).coerceAtLeast(0)..(bin + 4).coerceAtMost(power.lastIndex)) covered[j] = true }
-        val total = power.sum()
-        val concentration = power.indices.filter { covered[it] }.sumOf { power[it] } / total.coerceAtLeast(1e-20)
-        return Spectrum(peaks, concentration, observed)
-    }
-
-    private fun fft(re: DoubleArray, im: DoubleArray) {
-        val n = re.size; var j = 0
-        for (i in 1 until n) {
-            var bit = n shr 1
-            while (j and bit != 0) { j = j xor bit; bit = bit shr 1 }
-            j = j xor bit
-            if (i < j) { val a = re[i]; re[i] = re[j]; re[j] = a }
-        }
-        var length = 2
-        while (length <= n) {
-            val angle = -2 * PI / length
-            val wr = cos(angle); val wi = sin(angle)
-            var offset = 0
-            while (offset < n) {
-                var ur = 1.0; var ui = 0.0
-                for (k in 0 until length / 2) {
-                    val a = offset + k; val b = a + length / 2
-                    val vr = re[b] * ur - im[b] * ui; val vi = re[b] * ui + im[b] * ur
-                    re[b] = re[a] - vr; im[b] = im[a] - vi; re[a] += vr; im[a] += vi
-                    val next = ur * wr - ui * wi; ui = ur * wi + ui * wr; ur = next
-                }
-                offset += length
-            }
-            length *= 2
-        }
-    }
 }

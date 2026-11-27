@@ -2,13 +2,17 @@ package com.tomtune.app
 
 import com.tomtune.contracts.*
 import com.tomtune.audio.ModeComparisonFixture
+import com.tomtune.audio.ModalPcmFixture
+import com.tomtune.audio.ModalPosition
 import kotlinx.coroutines.*
 import kotlin.math.*
 
 /** Explicit debug-intent fixture only. No playback, files, network or microphone.
  * The host visibly labels injection; the normal launch always uses AndroidPcmSource. */
 internal class DiagnosticPcmSource(private val scope: CoroutineScope, private val frequency: () -> Double,
-    private val lugProbe: Boolean = false, private val modeProbe: Boolean = false) : PcmSource {
+    private val lugProbe: Boolean = false, private val modeProbe: Boolean = false,
+    private val modalProbe: Boolean = false, private val modalPosition: () -> ModalPosition = { ModalPosition.MEASURE },
+    private val modalLug: () -> Int = { 0 }) : PcmSource {
     private val lock = Any()
     private var generation = 0L
     private var job: Job? = null
@@ -18,6 +22,19 @@ internal class DiagnosticPcmSource(private val scope: CoroutineScope, private va
         job = scope.launch(Dispatchers.Default) {
             var frame = 0L
             var strike = 0
+            if (modalProbe) {
+                while (isActive) {
+                    val position = modalPosition()
+                    val lug = modalLug()
+                    repeat(200) { block ->
+                        val samples = ModalPcmFixture.block(position, block * 480, 480, 48000, if (strike % 20 < 10) .4 else .9, lug)
+                        synchronized(lock) { if (token == generation) sink.onPcm(PcmBlock(samples, 48000, frame)) }
+                        frame += 480; delay(10)
+                    }
+                    strike++
+                }
+                return@launch
+            }
             if (modeProbe) {
                 while (isActive) {
                     val shape = ModeComparisonFixture.stroke(strike)

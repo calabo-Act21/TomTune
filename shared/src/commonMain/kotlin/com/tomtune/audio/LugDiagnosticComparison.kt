@@ -6,10 +6,22 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /** Three native detectors + analysis on a shared capture at the earliest union onset.
- * No target, no mode lock, no change to the current analyzer's product events.
+ * No target bias or change to A product events; optional B maintains its own diagnostic family.
  * The ring is trimmed to 400 ms after each block; no PCM leaves this object.
  */
-class LugDiagnosticComparison(private val trace: (String) -> Unit) : StrikeAnalyzer {
+class LugDiagnosticComparison(private val modal: ModalDiagnostic? = null,
+    private val trace: (String) -> Unit) : StrikeAnalyzer {
+    private val modalRevisions = mutableMapOf<Long, Long>()
+    private val hops = ArrayDeque<CaptureHop>()
+    private var traceUntil = -1L
+    fun cue() {
+        traceUntil = (nextFrame ?: 0L) + (rate * 1.2).roundToInt()
+        trace("ACQ Cue processedFrame=$nextFrame rate=$rate historyHops=${hops.size} postUntil=$traceUntil")
+        hops.forEach { traceHop(it, "before") }
+    }
+    private fun traceHop(h: CaptureHop, phase: String) {
+        trace("ACQ Hop phase=$phase startFrame=${h.startFrame} endFrame=${h.endFrame} rate=${h.rate} rms=${h.rms} peak=${h.peak} clippedFraction=${h.clippedFraction} noise=${h.noise} envelope=${h.envelope} armedBefore=${h.armedBefore} armedAfter=${h.armedAfter} blocker=${h.blocker}")
+    }
     private data class Impact(val id: Long, var frame: Long, val native: MutableMap<String, Long> = mutableMapOf())
     private val configurations = linkedMapOf(
         "lot0" to AnalysisParameters(),
@@ -25,18 +37,27 @@ class LugDiagnosticComparison(private val trace: (String) -> Unit) : StrikeAnaly
     private val nativeIds = mutableMapOf<Pair<String, Long>, Long>()
     private val analyzers = configurations.mapValues { (name, params) ->
         TomStrikeAnalyzer(params, diagnostic = { report ->
+            if (name == "current" && modal != null) {
+                if (modalRevisions.remove(report.strikeId) == modal.revision) modal.accept(report)
+                else trace("MODAL StaleImpact strike=${report.strikeId} reason=preparation_or_context_changed")
+            }
             val impactId = nativeIds.remove(name to report.strikeId)
             report.traceLines().forEach { detail ->
                 trace("CMP phase=native config=$name impact=$impactId nativeStrike=${report.strikeId} frame=${report.frame} rate=${report.rate} $detail")
             }
         }, onset = { onset ->
+            if (name == "current" && modal != null) modalRevisions[onset.strikeId] = modal.revision
             val impact = impacts.firstOrNull { abs(it.frame - onset.frame) <= onset.rate * .040 }
                 ?: Impact(++ordinal, onset.frame).also { impacts.add(it) }
             impact.frame = minOf(impact.frame, onset.frame)
             impact.native[name] = onset.frame
             nativeIds[name to onset.strikeId] = impact.id
             trace("CMP NativeDetected config=$name impact=${impact.id} nativeStrike=${onset.strikeId} frame=${onset.frame} rate=${onset.rate} rms5ms=${onset.rms} peak5ms=${onset.peak} noise=${onset.noise} envelope=${onset.envelope}")
-        })
+        }, captureDiagnostic = if (name == "current") { hop ->
+            hops.addLast(hop)
+            while (hops.size > 60) hops.removeFirst()
+            if (hop.endFrame <= traceUntil) traceHop(hop, "after")
+        } else null)
     }
     override fun accept(block: PcmBlock): List<StrikeEvent> {
         if (nextFrame != null && (nextFrame != block.startFrame || rate != block.sampleRate)) {
@@ -80,7 +101,7 @@ class LugDiagnosticComparison(private val trace: (String) -> Unit) : StrikeAnaly
         return events
     }
     override fun reset() {
-        analyzers.values.forEach { it.reset() }
+        analyzers.values.forEach { it.reset() }; hops.clear(); modalRevisions.clear(); traceUntil = -1L
         impacts.clear(); nativeIds.clear(); buffer.clear(); bufferStart = 0; nextFrame = null; rate = 0; ordinal = 0
     }
 }

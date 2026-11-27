@@ -5,7 +5,8 @@ import com.tomtune.contracts.StrikeEvent
 /** Metadata only. Power is FFT-bin power (not calibrated SPL); dB uses power ratios. */
 data class OnsetDiagnostic(val strikeId: Long, val frame: Long, val rate: Int,
     val rms: Double, val peak: Double, val noise: Double, val envelope: Double)
-data class DiagnosticPeak(val hz: Double, val power: Double, val relativeDb: Double, val selectionEligible: Boolean)
+data class DiagnosticPeak(val hz: Double, val power: Double, val relativeDb: Double, val selectionEligible: Boolean,
+    val noiseRatio: Double = 0.0, val bandFraction: Double = 0.0, val widthHz: Double = 0.0)
 data class DiagnosticWindow(val startSeconds: Double, val concentration: Double, val peaks: List<DiagnosticPeak>)
 data class DiagnosticTrack(val hz: Double, val frequencies: List<Double?>, val powers: List<Double?>,
     val decayDb: List<Double?>, val eligible: Boolean)
@@ -31,3 +32,8 @@ fun ImpactDiagnostic.traceLines(): List<String> = buildList {
         else -> error("Expected terminal result")
     })
 }
+
+/** One detector hop; metadata only, before noise/envelope adaptation. */
+data class CaptureHop(val startFrame: Long, val endFrame: Long, val rate: Int, val rms: Double,
+    val peak: Double, val clippedFraction: Double, val noise: Double, val envelope: Double,
+    val armedBefore: Boolean, val armedAfter: Boolean, val blocker: String)

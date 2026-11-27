@@ -135,4 +135,24 @@
     <string name="tune_stable">✓ Stabile Messung · %1$s Hz</string>
     <string name="tune_previous_stable">Letzte stabile Messung · %1$s Hz</string>
     <string name="tune_detected_previous">Schlag erfasst · vorheriger Messwert angezeigt</string>
+  <string name="modal_title">Modale Diagnose A/B</string>
+  <string name="modal_help">A steuert Weiter. B ist experimentell. Das gegenüberliegende Fell auch bei der Vorbereitung in der Mitte dämpfen. Mindestens 3 vergleichbare Schläge je Position vorbereiten, dann Vergleichen wählen.</string>
+  <string name="modal_counts">Vorbereitung · Rand 1: %1$d · Rand 2: %2$d · Mitte: %3$d</string>
+  <string name="modal_edge1">Vorbereiten · Randposition 1</string>
+  <string name="modal_edge2">Vorbereiten · Randposition 2</string>
+  <string name="modal_center">Vorbereiten · Mitte, Gegenfell gedämpft</string>
+  <string name="modal_measure">An einer Stimmschraube vergleichen</string>
+  <string name="modal_family">Gemessene Modenfamilie · %1$s Hz</string>
+  <string name="modal_low">B · Signal zu leise oder verrauscht</string>
+  <string name="modal_clipped">B · Signal übersteuert</string>
+  <string name="modal_lost">B · Verlauf verloren</string>
+  <string name="modal_competing">B · konkurrierende Resonanzen</string>
+  <string name="modal_preparation">B · Vorbereitung oder Identifikation unvollständig</string>
+  <string name="modal_missing">B · verfolgte Modenfamilie fehlt</string>
+  <string name="modal_stable">B · stabile Messung</string>
+  <string name="modal_stable_value">B · stabil: %1$s Hz</string>
+  <string name="modal_previous">B · vorher stabil: %1$s Hz · keine Entscheidung möglich</string>
+  <string name="modal_reset">Vorbereitung neu starten</string>
+  <string name="modal_top">Schlag %1$d / 10</string>
+  <string name="modal_silence">Ruhe</string>
 </resources>

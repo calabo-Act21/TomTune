@@ -135,4 +135,24 @@
     <string name="tune_stable">✓ Mesure stable · %1$s Hz</string>
     <string name="tune_previous_stable">Dernière mesure stable · %1$s Hz</string>
     <string name="tune_detected_previous">Frappe captée · dernière lecture affichée</string>
+  <string name="modal_title">Diagnostic modal A/B</string>
+  <string name="modal_help">A commande Suivant. B est expérimental. Garder la peau opposée étouffée, y compris pendant la préparation au centre. Préparer au moins 3 frappes comparables par position, puis choisir Comparer.</string>
+  <string name="modal_counts">Préparation · bord 1 : %1$d · bord 2 : %2$d · centre : %3$d</string>
+  <string name="modal_edge1">Préparer · bord position 1</string>
+  <string name="modal_edge2">Préparer · bord position 2</string>
+  <string name="modal_center">Préparer · centre, peau opposée étouffée</string>
+  <string name="modal_measure">Comparer près d’une vis</string>
+  <string name="modal_family">Famille mesurée · %1$s Hz</string>
+  <string name="modal_low">B · signal trop faible ou bruité</string>
+  <string name="modal_clipped">B · signal saturé</string>
+  <string name="modal_lost">B · trajectoire perdue</string>
+  <string name="modal_competing">B · résonances concurrentes</string>
+  <string name="modal_preparation">B · préparation ou identification incomplète</string>
+  <string name="modal_missing">B · famille suivie absente</string>
+  <string name="modal_stable">B · mesure stable</string>
+  <string name="modal_stable_value">B · stable : %1$s Hz</string>
+  <string name="modal_previous">B · ancienne stabilité : %1$s Hz · décision indisponible</string>
+  <string name="modal_reset">Recommencer la préparation</string>
+  <string name="modal_top">Frappez %1$d / 10</string>
+  <string name="modal_silence">Silence</string>
 </resources>

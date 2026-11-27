@@ -135,4 +135,24 @@
     <string name="tune_stable">✓ Stable measurement · %1$s Hz</string>
     <string name="tune_previous_stable">Last stable measurement · %1$s Hz</string>
     <string name="tune_detected_previous">Strike captured · previous reading shown</string>
+  <string name="modal_title">Modal diagnostic A/B</string>
+  <string name="modal_help">A controls Next. B is experimental. Keep the opposite head muted, including during centre preparation. Prepare at least 3 comparable strikes at each position, then select Compare.</string>
+  <string name="modal_counts">Preparation · edge 1: %1$d · edge 2: %2$d · centre: %3$d</string>
+  <string name="modal_edge1">Prepare · edge position 1</string>
+  <string name="modal_edge2">Prepare · edge position 2</string>
+  <string name="modal_center">Prepare · centre, opposite head muted</string>
+  <string name="modal_measure">Compare near a lug</string>
+  <string name="modal_family">Measured family · %1$s Hz</string>
+  <string name="modal_low">B · signal too weak or noisy</string>
+  <string name="modal_clipped">B · signal clipped</string>
+  <string name="modal_lost">B · trajectory lost</string>
+  <string name="modal_competing">B · competing resonances</string>
+  <string name="modal_preparation">B · preparation or family identification incomplete</string>
+  <string name="modal_missing">B · tracked family absent</string>
+  <string name="modal_stable">B · stable measurement</string>
+  <string name="modal_stable_value">B · stable: %1$s Hz</string>
+  <string name="modal_previous">B · previous stable: %1$s Hz · cannot justify a decision</string>
+  <string name="modal_reset">Restart preparation</string>
+  <string name="modal_top">Strike %1$d / 10</string>
+  <string name="modal_silence">Silence</string>
 </resources>
