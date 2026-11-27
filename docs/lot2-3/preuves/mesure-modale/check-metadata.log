@@ -1,0 +1,2 @@
+PASS simulated metadata: render-frame cue preferred; no generation mixing; actual A confirmations; operator-only played ranks; duplicates, unmatched declared slots and outside events remain distinct; no acoustic accuracy inferred.
+PASS metadata counts, paired/native distinction, monotonic PCM cue association, out-of-slot event; no physical inference.

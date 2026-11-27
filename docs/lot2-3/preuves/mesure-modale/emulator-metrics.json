@@ -1,0 +1,14 @@
+{
+  "source": "Android emulator; synthetic PCM only",
+  "sampleRate": 48000,
+  "captureGaps": 0,
+  "queueOverflows": 0,
+  "automaticNext": 0,
+  "captureHops": 3274,
+  "renderedTopsFirstSequence": 10,
+  "captureGenerations": 7,
+  "lastResumeHasReceivedFrames": true,
+  "noPhysicalDevice": true,
+  "maxQueueMs": 117.325333,
+  "maxProcessingMs": 127.734708
+}

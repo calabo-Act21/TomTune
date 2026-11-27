@@ -1,0 +1,16 @@
+FINAL VERIFICATION — 2026-11-27
+Source: a5eafb520a52f2892c9759334bd01e019c355599; clean source build, worktreeDirty=false embedded.
+Final APK SHA-256: 3d3f89152e1c5242ec4a00e60b9f34cd9dbc1aec4cfa6a35b621136c902d298c
+Installed emulator base.apk: identical final SHA-256.
+Signature: identical certificate to previous documented Pixel APK.
+Tests: 66 JVM, 56 shared Android, 2 app Android; zero failures/errors/skips.
+Android UI: final APK, injected PCM; preparation; family; 1 -> 2 -> 1; ten device-rendered cues; cancellation; resume receives frames; unchanged kit snapshot on abandon.
+Final trace: zero PCM gap, zero queue overflow, zero automatic Next.
+Python metadata controls and py_compile: PASS.
+Localized modal strings: 20 matching keys/placeholders in FR/EN/ES/DE.
+Markdown: 66 local links verified; no missing target.
+Complement: exact byte copy (cmp-equivalent).
+git diff --check: PASS.
+Proof directory: metadata only; no PCM, audio, image or APK binary.
+Pixel: no installation and no physical trial; owner requested APK and recipe preparation only.
+No merge, push or publication.
