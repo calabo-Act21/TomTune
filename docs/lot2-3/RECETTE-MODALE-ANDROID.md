@@ -1,5 +1,7 @@
 # Recette locale modale — Pixel, à exécuter ultérieurement
 
+**Dernière reprise physique :** voir la [collecte complète à six secondes](REPRISE-MODALE-2026-11-28.md) : quinze coups confirmés, détectés et attribuables, cinq captures exploitables par position ; aucune famille B identifiée. Elle remplace les séries incomplètes comme base du dernier verdict, sans effacer leurs preuves.
+
 **Exécution du 28 novembre 2026 :** voir l’[essai physique](ESSAI-MODAL-FLOOR14-2026-11-28.md). La préparation a été testée aux deux bords et au centre ; aucune famille B n’a été identifiée. Les étapes comparatives suivantes n’ont pas été exécutées. La recette ci-dessous reste le protocole de référence pour un prochain candidat ; elle n’est pas une validation acquise.
 
 **Préparée uniquement. Aucun essai physique exécuté dans l’intervention du 27 novembre 2026.** Le propriétaire a demandé l’APK et cette recette. Un seul APK pour toute la future session ; aucune modification de paramètres entre les blocs. [Rapport et hypothèses figées](DIAGNOSTIC-MODAL-2026-11-27.md), [identité de l’APK](preuves/mesure-modale/livraison.json).
@@ -22,12 +24,20 @@ Fixer et documenter téléphone sur pied, distance/orientation, baguette, point 
 
 Dans le panneau défilant « Diagnostic modal A/B » :
 
-1. « Préparer · bord position 1 » : au moins trois petites frappes comparables près de la première vis, espacées d’environ trois secondes. Le compteur compte des impacts exploitables, pas les coups physiques ; noter séparément ceux réellement joués.
+1. « Préparer · bord position 1 » : cinq petites frappes comparables près de la première vis, avec tops visuels et environ six secondes entre les coups pour ce floor tom. Le mode natif `sequence` de l’APK `4cffd6f` reste fixé à trois secondes : les six secondes de la reprise ont été commandées par tops individuels, sans changement du détecteur. Le compteur compte des impacts exploitables, pas les coups physiques ; noter séparément ceux réellement joués.
 2. « Préparer · bord position 2 » : même série à une autre position près du bord. Garder la distance du geste au cercle et la géométrie micro documentées. Il est possible de sélectionner une autre vis sur le schéma ; le changement de vis garde la préparation de la peau et du tour.
 3. « Préparer · centre, peau opposée étouffée » : au moins trois frappes au centre, dans le même montage.
 4. Revenir sur la vis initiale, choisir « Comparer près d’une vis ». Exiger un `MODAL Family decision=locked` et noter la fréquence de famille, la couverture, le bruit, les contrastes et dispersions des positions. Si l’identification reste indéterminée, documenter l’abstention ; ne pas désigner arbitrairement 135 ou 184 Hz comme le bon mode.
 
 Les positions de préparation conservent cinq répétitions maximum chacune. Une nouvelle préparation après une famille déjà identifiée efface cette famille ; « Recommencer la préparation » efface tout le contexte B. Un reset de bloc, au contraire, garde la famille et vide seulement les séries. Ne pas modifier les seuils ni refaire opportunément la préparation entre les deux blocs comparatifs.
+
+### Recevabilité des prises et reprises demandées par le propriétaire
+
+Attendre un « prêt » explicite **avant chaque série**, y compris au centre. Annoncer la position, le nombre de coups et la cadence ; mettre la capture en pause après chaque bloc et confirmer les coups réellement joués et les incidents. Un top rendu ne prouve pas un coup.
+
+Une série incomplète, interrompue, non jouée, à détections multiples ou mal attribuée doit être documentée puis **recommencée jusqu’à obtenir des prises recevables**, en corrigeant d’abord la cause observable (départ manqué, retour au calme, cadence, bruit ou montage). Garder ses preuves et l’exclure explicitement du jeu retenu ; ne pas élargir les fenêtres d’attribution a posteriori. Pour cette préparation, rechercher cinq coups confirmés et cinq détections uniques attribuables avec captures exploitables à chaque position. Les seuils audio restent figés ; toute modification du protocole doit être déclarée. Si le même défaut persiste, diagnostiquer sa cause avant de demander davantage de frappes.
+
+Cette règle concerne la qualité de la collecte. Des captures recevables peuvent laisser les trajectoires candidates ambiguës, la récurrence insuffisante ou le contraste indéterminé. Consigner alors l’abstention et ce qui manque ; ne pas répéter opportunément jusqu’au verrouillage d’une famille. La [reprise du 28 novembre](REPRISE-MODALE-2026-11-28.md) atteint la recevabilité des quinze prises, mais pas l’identification B.
 
 ## Deux blocs, mêmes tops sur le Pixel
 

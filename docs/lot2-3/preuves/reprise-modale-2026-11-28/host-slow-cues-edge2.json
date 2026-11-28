@@ -1,0 +1,10 @@
+{
+  "source": "external ADB visual cue control; same installed APK",
+  "block": "prep_edge2",
+  "tops": 5,
+  "requestedIntervalSeconds": 6,
+  "preparationSilenceSeconds": 5,
+  "overlayTotalDefault": 10,
+  "audioParametersChanged": false,
+  "pausedAfter": true
+}

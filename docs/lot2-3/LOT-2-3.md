@@ -1,5 +1,7 @@
 # TomTune — Accordage complet d’un tom sur Android
 
+**Dernière reprise recevable :** [quinze coups confirmés, détectés et attribuables à six secondes](REPRISE-MODALE-2026-11-28.md), cinq captures B par position. Aucune famille identifiée : ambiguïtés du groupe bas et récurrence insuffisante du groupe 365–368 Hz à la vis 5 malgré un contraste passant. Session close, même APK, micro arrêté et kits inchangés. Les séries de collecte défaillantes doivent désormais être reprises avant de conclure, selon la recette.
+
 **Essai physique du correctif :** le [nouvel essai synchronisé](ESSAI-MODAL-CORRIGE-2026-11-28.md) conserve onze captures de préparation, mais n’identifie aucune famille. Quinze coups déclarés ; détections 3/3/5, attributions temporelles 0/0/5. Centre repris après une tentative non jouée, explicitement exclue. Aucun bloc léger/franc. B reste en diagnostic ; kits préservés et micro arrêté.
 
 **Correctif après l’essai modal :** voir la [qualité par trajectoire et le contraste borné](CORRECTION-PREPARATION-MODALE-2026-11-28.md). Le rejeu des métadonnées conserve les candidats indépendants, sans rejouer le PCM physique. La préparation reste indéterminée ; pas d’activation de B ni de nouvel essai demandé.

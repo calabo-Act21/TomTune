@@ -1,5 +1,7 @@
 # Essai physique du correctif modal — 28 novembre 2026
 
+**Reprise ultérieure :** les [quinze prises à six secondes](REPRISE-MODALE-2026-11-28.md) sont confirmées et attribuables. Ce nouveau jeu corrige la collecte incomplète ci-dessous ; l’identification B demeure indéterminée.
+
 **La préparation reste indéterminée.** Sur quinze coups confirmés par le propriétaire, le détecteur commun A/B émet onze événements pendant les blocs : trois près de chaque bord et cinq au centre. B conserve ces onze captures pour la préparation ; le rejet global dû à un pic secondaire large ne bloque plus toutes les observations. Cela ne valide ni une famille acoustique ni B dans le produit.
 
 Les six événements des bords sont **hors des fenêtres temporelles préétablies** autour des tops. Ils restent des observations exploratoires, sans attribution certaine à six coups particuliers. Le centre repris après disponibilité explicite fournit cinq événements attribuables temporellement. Aucune famille ne passe l’identification, même en conservant les événements des bords : les blocs léger/franc et le retour vis 1 → vis 2 → vis 1 ne sont pas exécutés.

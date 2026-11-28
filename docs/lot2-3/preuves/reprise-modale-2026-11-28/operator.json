@@ -1,0 +1,61 @@
+{
+  "source": "operator-declared",
+  "date": "2026-11-28",
+  "physicalTrial": true,
+  "setup": "same Pixel and floor tom14/8; opposite head damped and phone fixed; no kit/reference changes",
+  "independentComparator": "not supplied; previous answer none",
+  "blocks": {
+    "prep_edge1": {
+      "played_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "validGenerations": [
+        "6"
+      ],
+      "declaration": "5 coups légers, un par top, sans incident ; autre peau étouffée",
+      "physicalPosition": "lug1"
+    },
+    "prep_edge2": {
+      "played_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "validGenerations": [
+        "15"
+      ],
+      "declaration": "5 coups légers, un par top, sans incident ; autre peau étouffée",
+      "physicalPosition": "lug5"
+    },
+    "prep_center": {
+      "played_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "validGenerations": [
+        "21"
+      ],
+      "declaration": "5 coups légers, un par top, sans incident ; autre peau étouffée",
+      "physicalPosition": "center"
+    }
+  },
+  "protocol": {
+    "repeatReason": "previous edge blocks incomplete and outside fixed cue windows",
+    "readinessBeforeEveryBlock": true,
+    "topsPerBlock": 5,
+    "requestedIntervalSeconds": 6,
+    "overlayTotalDisplayed": 10,
+    "overlayTotalExplainedBeforeStart": true,
+    "sameApkAsFirstTrial": true,
+    "audioParametersChanged": false
+  }
+}

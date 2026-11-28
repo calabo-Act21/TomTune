@@ -1,0 +1,4 @@
+PASS: reproducible summaries; 5/5/5 tops; 5/5/5 detections retained; 5/5/5 temporal matches; no other event; 11 candidates indeterminate; no light/firm; no gaps/overflow; closure recorded.
+PASS simulated metadata: render-frame cue preferred; no generation mixing; actual A confirmations; operator-only played ranks; duplicates, unmatched declared slots and outside events remain distinct; no acoustic accuracy inferred.
+PASS preparation cue tags stay separate from light/firm comparison blocks.
+PASS excluded retry generations cannot supply results; preparation retention is distinct from a B reading or rejection.
