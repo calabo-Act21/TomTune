@@ -153,6 +153,6 @@
   <string name="modal_stable_value">B · estable: %1$s Hz</string>
   <string name="modal_previous">B · estabilidad anterior: %1$s Hz · decisión no disponible</string>
   <string name="modal_reset">Reiniciar preparación</string>
-  <string name="modal_top">Golpea %1$d / 10</string>
+  <string name="modal_top">Golpea %1$d / %2$d</string>
   <string name="modal_silence">Silencio</string>
 </resources>

@@ -153,6 +153,6 @@
   <string name="modal_stable_value">B · stabil: %1$s Hz</string>
   <string name="modal_previous">B · vorher stabil: %1$s Hz · keine Entscheidung möglich</string>
   <string name="modal_reset">Vorbereitung neu starten</string>
-  <string name="modal_top">Schlag %1$d / 10</string>
+  <string name="modal_top">Schlag %1$d / %2$d</string>
   <string name="modal_silence">Ruhe</string>
 </resources>

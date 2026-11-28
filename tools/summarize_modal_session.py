@@ -6,6 +6,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+from collections import Counter
 from summarize_mode_comparison import fields
 
 
@@ -34,7 +35,7 @@ def summarize(text, operator=None):
             streams.append(f)
         if 'ACQ Hop ' in line:
             hops.append(f)
-        if 'MODAL Family ' in line or 'MODAL Evidence ' in line:
+        if any(tag in line for tag in ('MODAL Family ', 'MODAL FamilyCandidate ', 'MODAL PositionEvidence ', 'MODAL Evidence ')):
             family.append(f)
     rows = []
     for (run, generation, strike), event in events.items():
@@ -61,7 +62,7 @@ def summarize(text, operator=None):
                     row[f'{config}_response_seconds'] = (int(event[config]['monotonicNanos']) - nanos) / 1e9
         rows.append(row)
     blocks = {}
-    for block in ('light', 'firm'):
+    for block in ('prep_edge1', 'prep_edge2', 'prep_center', 'light', 'firm'):
         declared = operator.get('blocks', {}).get(block, {}).get('played_ordinals')
         declared = sorted(set(declared)) if isinstance(declared, list) else None
         observed = [r for r in rows if r.get('block') == block]
@@ -76,6 +77,8 @@ def summarize(text, operator=None):
             hz_values = [float(r[config]['hz']) for r in accepted]
             configs[config] = {
                 'accepted_in_temporal_slots': len(accepted),
+                'diagnostic_abstentions' if config == 'B' else 'terminal_rejections': len(observed) - len(accepted),
+                'reasons': dict(Counter(r.get(config, {}).get('reason', 'no_terminal_result') for r in observed if r.get(config, {}).get('hz') in (None, 'null'))),
                 'rejected_in_temporal_slots': len(observed) - len(accepted),
                 'first_stable_declared_rank': min(stable_ranks, default=None),
                 'stable_rank_caveat': 'conditional_on_operator_attribution; multiple/late events need review',

@@ -1,0 +1,15 @@
+# Préparation de l’essai physique synchronisé — 28 novembre 2026
+
+À la demande du propriétaire après le [rejeu du correctif](CORRECTION-PREPARATION-MODALE-2026-11-28.md), préparer un essai **diagnostic** sur le même floor tom 14″ / 8 vis et le Pixel. Départ effectif `92669abf4685545be58b2df07376c035ffe632c8`. Cet essai vise à obtenir les résumés spectraux centraux manquants et des frappes attribuables dès la préparation, sans considérer l’identification comme acquise.
+
+Le calcul audio, les bandes, les seuils, A dans le produit et « Suivant » manuel restent ceux du correctif. Seule l’instrumentation des tops évolue :
+
+- `DEBUG_LUG command=sequence block=prep_edge1`, `prep_edge2` ou `prep_center` : reset de série, activation de la position diagnostique correspondante, cinq secondes de silence, **cinq tops** espacés de trois secondes, puis cinq secondes après le dernier. Les autres positions déjà préparées sont conservées tant qu’aucune famille n’est verrouillée ; une nouvelle préparation après verrouillage reste un nouveau cycle.
+- `block=light` et `block=firm` gardent **dix tops**. L’affichage et les marqueurs de rendu donnent désormais le total réel, 5 ou 10.
+- Les tags de préparation sont distincts dans le résumé. Il sépare les abstentions B, les rejets A, les lectures et les événements hors top. Les rangs joués restent déclarés par l’opérateur ; un top rendu seul ne prouve pas un coup.
+
+Le propriétaire confirme le Pixel et le floor tom prêts, autre peau étouffée et téléphone fixé comme lors de l’essai précédent. Un seul APK final pour la session. Aucun PCM sur disque ni changement de référence. Après cinq frappes à la vis 1, cinq à la vis 5 opposée et cinq au centre, avec l’autre peau toujours étouffée, examiner l’identification et les preuves. Si B reste indéterminé, clore sans lancer les blocs léger/franc. Si une famille est identifiée sur des coups attribuables, comparer les deux blocs de dix coups puis, seulement si tous deux passent, le retour vis 1 → vis 2 → vis 1.
+
+Vérifications préparatoires : commande Gradle des suites JVM/shared Android/app Android et `assembleDebug` réussie ; contrôles du parseur sur les tags de préparation ; placeholders FR/EN/ES/DE cohérents. Sur émulateur, **PCM injecté uniquement**, cinq tops rendus avec total=5, cadence contrôlée, position `EDGE1`, aucun avancement automatique et kits inchangés après abandon. [Journal](preuves/preparation-synchronisee-2026-11-28/emulator.log), [métriques](preuves/preparation-synchronisee-2026-11-28/emulator-metrics.json), [build et tests](preuves/preparation-synchronisee-2026-11-28/build-tests.log).
+
+L’APK final est compilé après commit propre. Son identité exacte, son SHA-256 et les contrôles d’installation seront consignés séparément avant le début des frappes physiques. Aucune réussite physique n’est revendiquée par ces vérifications préparatoires. Le compte rendu de la session distinguera les frappes confirmées, les événements hors top, les abstentions et les limites de justesse sans comparateur indépendant.

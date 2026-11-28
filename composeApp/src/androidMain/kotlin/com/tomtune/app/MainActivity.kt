@@ -49,29 +49,37 @@ class MainActivity : ComponentActivity() {
             val receiver = object : android.content.BroadcastReceiver() {
                 override fun onReceive(context: android.content.Context, intent: android.content.Intent) {
                     val command = intent.getStringExtra("command") ?: return
-                    val cueBlock = intent.getStringExtra("block")?.takeIf { it in listOf("light", "firm", "injected") } ?: "unknown"
+                    val cueBlock = intent.getStringExtra("block")?.takeIf { it in listOf("light", "firm", "injected", "prep_edge1", "prep_edge2", "prep_center") } ?: "unknown"
                     if (command == "sequence" && modalEnabled && cueJob?.isActive != true &&
                         model.tuning.state.value?.let { it.listening && it.stage == com.tomtune.tuning.TuningStage.LUGS } == true) {
                         val selected = model.tuning.state.value!!
+                        val preparationPosition = when (cueBlock) {
+                            "prep_edge1" -> "edge1"
+                            "prep_edge2" -> "edge2"
+                            "prep_center" -> "center"
+                            else -> null
+                        }
+                        val total = if (preparationPosition == null) 10 else 5
                         cueJob = debugScope.launch {
                             fun mark(cmd: String, ordinal: Int = 0) {
-                                model.tuning.debugMarker("command=$cmd block=$cueBlock ordinal=$ordinal monotonicNanos=${System.nanoTime()} epochMillis=${System.currentTimeMillis()}")
+                                model.tuning.debugMarker("command=$cmd block=$cueBlock ordinal=$ordinal total=$total monotonicNanos=${System.nanoTime()} epochMillis=${System.currentTimeMillis()}")
                             }
                             window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                             model.tuning.debugResetSeries(); mark("reset")
-                            cue.value = ModalCue(cueBlock, 0, System.nanoTime())
+                            preparationPosition?.let { model.tuning.debugDiagnostic(it) }
+                            cue.value = ModalCue(cueBlock, 0, System.nanoTime(), total)
                             try {
                                 delay(5000); mark("begin")
-                                repeat(10) { index ->
+                                repeat(total) { index ->
                                     val active = model.tuning.state.value
                                     if (active?.listening != true || active.sessionId != selected.sessionId ||
                                         active.stage != selected.stage || active.head != selected.head || active.pass != selected.pass || active.lug != selected.lug)
                                         throw CancellationException("Capture context changed")
                                     mark("cue", index + 1); model.tuning.debugDiagnostic("cue")
-                                    cue.value = ModalCue(cueBlock, index + 1, System.nanoTime())
+                                    cue.value = ModalCue(cueBlock, index + 1, System.nanoTime(), total)
                                     delay(3000)
                                 }
-                                cue.value = ModalCue(cueBlock, 0, System.nanoTime())
+                                cue.value = ModalCue(cueBlock, 0, System.nanoTime(), total)
                                 delay(2000); mark("end")
                             } catch (interrupted: CancellationException) {
                                 mark("interrupted"); throw interrupted
@@ -92,7 +100,7 @@ class MainActivity : ComponentActivity() {
                     }
                     if (command in listOf("reset", "cue", "begin", "end", "observed")) {
                         // Bound/allow-list tokens; never accept file paths, PCM or arbitrary log payloads.
-                        val block = intent.getStringExtra("block")?.takeIf { it in listOf("light", "firm", "injected") } ?: "unknown"
+                        val block = intent.getStringExtra("block")?.takeIf { it in listOf("light", "firm", "injected", "prep_edge1", "prep_edge2", "prep_center") } ?: "unknown"
                         val ordinal = intent.getIntExtra("ordinal", 0).coerceIn(0, 10)
                         model.tuning.debugMarker("command=$command block=$block ordinal=$ordinal monotonicNanos=${System.nanoTime()} epochMillis=${System.currentTimeMillis()}")
                     }
@@ -118,7 +126,7 @@ class MainActivity : ComponentActivity() {
                     kitVisual = { kit, modifier, onOpen -> AndroidKitVisual(kit, model.catalogue, modifier, onOpen) },
                 focusVisual = { drum, modifier -> AndroidFocusVisual(drum, model.catalogue, modifier) }, tuning = model.tuning, injectedPcm = model.injectedPcm, tuningVisual = { s, select -> AndroidTuningVisual(s, select) })
                 ModalCueOverlay(cue.value) { shown, frame ->
-                    model.tuning.debugMarker("command=presented block=${shown.block} ordinal=${shown.ordinal} frameTimeNanos=$frame monotonicNanos=${System.nanoTime()} epochMillis=${System.currentTimeMillis()}")
+                    model.tuning.debugMarker("command=presented block=${shown.block} ordinal=${shown.ordinal} total=${shown.total} frameTimeNanos=$frame monotonicNanos=${System.nanoTime()} epochMillis=${System.currentTimeMillis()}")
                 }
             }
         }

@@ -1,0 +1,13 @@
+{
+  "source": "emulator injected PCM",
+  "renderedTops": 5,
+  "total": 5,
+  "intervalSeconds": [
+    3.016666546,
+    2.99999988,
+    2.99999988,
+    2.99999988
+  ],
+  "preparationPosition": "EDGE1",
+  "automaticNext": false
+}

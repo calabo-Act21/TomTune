@@ -28,3 +28,8 @@ assert len(result['out_of_slot_or_unattributable']) == 2
 assert result['events'][-1]['attribution'] == 'unavailable_without_audio_clock'
 assert block['configurations']['B']['false_mode_confirmations'] == 'unassessed_without_independent_mode_reference'
 print('PASS simulated metadata: render-frame cue preferred; no generation mixing; actual A confirmations; operator-only played ranks; duplicates, unmatched declared slots and outside events remain distinct; no acoustic accuracy inferred.')
+
+prep = summarize(text.replace('block=light', 'block=prep_edge1'), {'blocks': {'prep_edge1': {'played_ordinals': [1, 2]}}})
+assert prep['blocks']['prep_edge1']['detected_in_temporal_slots'] == 2
+assert prep['blocks']['light']['detected_in_temporal_slots'] == 0
+print('PASS preparation cue tags stay separate from light/firm comparison blocks.')

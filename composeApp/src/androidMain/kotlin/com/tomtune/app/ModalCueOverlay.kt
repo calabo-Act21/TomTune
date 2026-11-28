@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.tomtune.app.resources.*
 import org.jetbrains.compose.resources.stringResource
 
-internal data class ModalCue(val block: String, val ordinal: Int, val serial: Long)
+internal data class ModalCue(val block: String, val ordinal: Int, val serial: Long, val total: Int = 10)
 
 /** Render-frame timestamp on the device clock, not an optical proof of screen presentation. */
 @Composable
@@ -24,7 +24,7 @@ internal fun ModalCueOverlay(cue: ModalCue?, presented: (ModalCue, Long) -> Unit
         if (cue.ordinal > 0) { kotlinx.coroutines.delay(600); visible = false }
     }
     if (visible) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .8f)), contentAlignment = Alignment.Center) {
-        Text(if (cue.ordinal == 0) stringResource(Res.string.modal_silence) else stringResource(Res.string.modal_top, cue.ordinal),
+        Text(if (cue.ordinal == 0) stringResource(Res.string.modal_silence) else stringResource(Res.string.modal_top, cue.ordinal, cue.total),
             color = Color.White, style = MaterialTheme.typography.displayLarge, modifier = Modifier.padding(24.dp))
     }
 }
