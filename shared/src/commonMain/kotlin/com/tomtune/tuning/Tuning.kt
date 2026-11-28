@@ -86,6 +86,7 @@ class TuningController(
     private val trace: (String) -> Unit = {},
     diagnosticComparison: Boolean = false,
     private val modalDiagnostic: Boolean = false,
+    historicalComparison: Boolean = false,
     diagnosticClockNanos: () -> Long = { 0L },
 ) {
     private val mutable = MutableStateFlow<TuningState?>(null)
@@ -107,8 +108,9 @@ class TuningController(
     private val pending = mutableSetOf<Long>()
     private var lastDetected = Long.MIN_VALUE
     private val measurement = MeasurementController(source::stop, analysisDispatcher,
-        diagnosticTrace = if (diagnosticComparison) { id, detail -> trace("generation=$id $detail") } else null,
+        diagnosticTrace = if (diagnosticComparison || modalDiagnostic || historicalComparison) { id, detail -> trace("generation=$id $detail") } else null,
         diagnosticClockNanos = diagnosticClockNanos, enableModalDiagnostic = modalDiagnostic,
+        historicalComparison = historicalComparison,
         onModal = { id, value -> scope.launch {
             val current = mutable.value
             if (id == generation && current?.listening == true && current.stage == TuningStage.LUGS)

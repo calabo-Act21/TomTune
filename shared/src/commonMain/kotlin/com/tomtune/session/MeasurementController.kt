@@ -20,6 +20,7 @@ class MeasurementController(
     private val diagnosticTrace: ((Long, String) -> Unit)? = null,
     private val diagnosticClockNanos: () -> Long = { 0L },
     private val enableModalDiagnostic: Boolean = false,
+    private val historicalComparison: Boolean = false,
     private val onModal: (Long, ModalDisplay) -> Unit = { _, _ -> },
     private val onEvent: (Long, StrikeEvent) -> Unit = { _, _ -> },
 ) {
@@ -51,7 +52,7 @@ class MeasurementController(
                     current = work.generation; nextFrame = null
                     blocks = 0; maximumQueueNanos = 0; maximumProcessingNanos = 0
                     analyzer = if (diagnosticTrace != null && work.parameters.requireDecayEvidenceForOctaves)
-                        LugDiagnosticComparison(modal) { detail ->
+                        LugDiagnosticComparison(modal, historicalComparison) { detail ->
                             if (isActiveSession(work.generation)) diagnosticTrace.invoke(work.generation, "$detail monotonicNanos=${diagnosticClockNanos()}")
                         } else TomStrikeAnalyzer(work.parameters)
                     modal?.context(work.context, work.lug)

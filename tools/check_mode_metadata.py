@@ -28,3 +28,13 @@ assert abs(s['impacts'][0]['cue_offset_seconds'] - .1) < 1e-8
 assert s['impacts'][1]['cue_attribution'] == 'outside_cue_windows'
 assert len(s['ui_events']) == 1
 print('PASS metadata counts, paired/native distinction, monotonic PCM cue association, out-of-slot event; no physical inference.')
+
+# Modal A/B alone has one native configuration and no paired historical reanalysis.
+single = summarize('LUG run=test generation=1 CMP Impact impact=1 frame=100 rate=8000 current=100\n')
+assert single['impacts'][0]['enabled_configurations'] == ['current']
+assert single['totals']['current']['native_detected'] == 1
+assert single['totals']['lot0']['native_detected'] == 0
+assert single['totals']['band80_700']['native_detected'] == 0
+assert single['totals']['current']['paired_accepted'] == 0
+assert s['impacts'][0]['enabled_configurations'] == ['lot0', 'current', 'band80_700']
+print('PASS optional historical metadata: current-only and explicit historical traces parse without inventing detections.')

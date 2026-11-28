@@ -1,0 +1,149 @@
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:compileKotlinJvm UP-TO-DATE
+> Task :shared:compileJvmMainJava NO-SOURCE
+> Task :shared:jvmProcessResources NO-SOURCE
+> Task :shared:processJvmMainResources SKIPPED
+> Task :shared:jvmMainClasses UP-TO-DATE
+> Task :shared:jvmJar UP-TO-DATE
+> Task :shared:jvmTestProcessResources NO-SOURCE
+> Task :shared:processJvmTestResources SKIPPED
+> Task :shared:compileTestKotlinJvm
+> Task :shared:compileJvmTestJava NO-SOURCE
+> Task :shared:jvmTestClasses
+
+> Task :shared:jvmTest
+
+ModalCompetitionTest[jvm] > broadPeakCrossingObservedBoundDoesNotChangePreparationOrMeasurementVerdict[jvm] PASSED
+
+ModalCompetitionTest[jvm] > exploratoryEdgeComparisonSurvivesMissingOrUnfavourableCentralContrast[jvm] PASSED
+
+ModalCompetitionTest[jvm] > commonRuleUsesSpectralResolutionAsWellAsFrequencyProximity[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > lateEntryAndWeakInitialCompetitorRemainCandidates[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > crossingOrReusedNodeAbstainsInsteadOfMerging[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > injected700HzIsRealAndClippingOrSilenceCannotGiveBReading[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > preparationWithoutContrastOrWithTiedCandidatesDoesNotLock[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > sameHeadLugReturnPreservesFamilyAndNewPassOrHeadClearsIt[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > injectedChirpUsesRealFftAndLatePhase[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > preparationSeparatesWithinPositionStabilityFromRealDifferencesBetweenLugs[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > injectedCrossingAndDisappearingModeDoNotBecomeAStableTrajectory[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > familyUsesRepeatedEdgeContrastNotFirstOrStrongestPeakAndSeriesIsSeparate[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > missingLateWindowLowNoiseEvidenceAndSaturationAreDistinct[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > adjacentGlideIsMeasuredLateAndCumulativeTravelIsBounded[jvm] PASSED
+
+ModalDiagnosticTest[jvm] > injectedWeakConcurrentLateModeIsNotDiscardedByAEligibility[jvm] PASSED
+
+ModalPhysicalMetadataTest[jvm] > physicalMetadataDecisionsUseTheSameExtractorAndEvaluatorAsRuntime[jvm] STANDARD_OUT
+    PHYSICAL_METADATA_ONLY familyHz=null decision=indeterminate families=12
+    FAMILY 124.46939347298064..128.59452649355848 contrast=1.1471698971734758..Infinity reasons=[EDGE2_interstrike_dispersion, contrast_evidence_insufficient]
+    FAMILY 177.08244504959941..178.35783979089052 contrast=0.12922515854770375..0.5371256019708064 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+    FAMILY 190.57537574311095..194.1763977408013 contrast=0.025019857065145104..0.11990870168877167 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+    FAMILY 221.90200693278044..224.64016187455158 contrast=0.07335517380816012..0.4071834833067811 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+    FAMILY 239.92331455507832..245.92593999658254 contrast=0.1333180480838959..0.3241639850196643 reasons=[EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, EDGE2_interstrike_dispersion, contrast_not_edge_prominent]
+    FAMILY 265.0355546238681..268.30908734168094 contrast=0.07476713044189791..2.5167067776476273 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_evidence_insufficient]
+    FAMILY 293.11729536209253..296.03399227738987 contrast=0.11222980150224726..0.36421277757978204 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+    FAMILY 313.5961151375665..318.986653147936 contrast=0.014273485799794707..Infinity reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_candidate_unresolved, EDGE2_interstrike_dispersion, contrast_evidence_insufficient]
+    FAMILY 339.91363135976314..339.91363135976314 contrast=0.009475442167298197..Infinity reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_evidence_insufficient]
+    FAMILY 365.44384661816304..384.3380190980147 contrast=0.0649291868273887..0.20010284575587003 reasons=[EDGE1_candidate_unresolved, EDGE2_interstrike_dispersion, contrast_not_edge_prominent]
+    FAMILY 428.9246364579267..439.9283198530195 contrast=0.018040961979091868..Infinity reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_interstrike_dispersion, contrast_evidence_insufficient]
+    FAMILY 553.7385062190984..572.5916796334725 contrast=0.027848038862110795..0.6618273627287012 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_candidate_unresolved, EDGE2_interstrike_dispersion, contrast_not_edge_prominent]
+
+ModalPhysicalMetadataTest[jvm] > physicalMetadataDecisionsUseTheSameExtractorAndEvaluatorAsRuntime[jvm] PASSED
+
+ModalQualityTest[jvm] > boundedContrastMarginSelectsNeitherFirstNorMostPowerfulEdgePeakByDefault[jvm] PASSED
+
+ModalQualityTest[jvm] > legacyComplementDoesNotDoubleSubtractOverlappingPeakMasses[jvm] PASSED
+
+ModalQualityTest[jvm] > inconsistentLegacyMassesCannotCertifyAbsence[jvm] PASSED
+
+ModalQualityTest[jvm] > injectedWeakUnresolvedCenterOnGoodCaptureUsesPositiveUpperBound[jvm] PASSED
+
+ModalQualityTest[jvm] > incompleteCentralCellsAreNotEvidenceOfAbsence[jvm] PASSED
+
+ModalQualityTest[jvm] > injectedClearCandidateSurvivesAnIndependentWidePeak[jvm] PASSED
+
+ModalQualityTest[jvm] > injectedMergingNearCandidateAbstainsLocallyButIndependent700Survives[jvm] PASSED
+
+ModalQualityTest[jvm] > injectedBadCenterCannotMasqueradeAsZeroEnergy[jvm] PASSED
+
+ModalReplayTest[jvm] > optionalHistoricalComparisonsPreserveAllAEvents[jvm] PASSED
+
+ModalReplayTest[jvm] > cueWithoutImpactStillHasBoundedPreAndPostMetadataAndInFlightCalibrationIsIgnored[jvm] PASSED
+
+ModalReplayTest[jvm] > preparationThenTwoGainBlocksAndLugReturnUseSamePcmWithoutChangingA[jvm] STANDARD_OUT
+    RESULT source=injected rate=8000 block=light played=10 aEstimates=0 aRejected=10 bFirstStable=3 bStableHz=184.08488939830863 acousticIdentity=synthetic_known_184
+    RESULT source=injected rate=8000 block=firm played=10 aEstimates=0 aRejected=10 bFirstStable=3 bStableHz=184.0848893890421 acousticIdentity=synthetic_known_184
+    RESULT source=injected rate=48000 block=light played=10 aEstimates=0 aRejected=10 bFirstStable=3 bStableHz=184.08488399804622 acousticIdentity=synthetic_known_184
+    RESULT source=injected rate=48000 block=firm played=10 aEstimates=0 aRejected=10 bFirstStable=3 bStableHz=184.0848839938533 acousticIdentity=synthetic_known_184
+
+ModalReplayTest[jvm] > preparationThenTwoGainBlocksAndLugReturnUseSamePcmWithoutChangingA[jvm] PASSED
+
+ModalSynchronizedMetadataTest[jvm] > allAttributedStrikesUseRuntimeExtractorAndEvaluatorWithoutPcmReplay[jvm] STANDARD_OUT
+    METADATA_ONLY 123.91328106239831..125.9070031516177 edge=insufficient_edge_evidence delta=-20.447489970289585 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_evidence_insufficient]
+    METADATA_ONLY 171.05982816848604..175.56038433787765 edge=insufficient_edge_evidence delta=-18.73224054446899 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_interstrike_dispersion, contrast_not_edge_prominent]
+    METADATA_ONLY 188.9339443180759..191.15079709889682 edge=insufficient_edge_evidence delta=null reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_interstrike_dispersion, contrast_not_edge_prominent]
+    METADATA_ONLY 222.92605526593152..222.92605526593152 edge=insufficient_edge_evidence delta=null reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+    METADATA_ONLY 240.1997137002944..243.77218372119327 edge=insufficient_edge_evidence delta=-25.558897560693488 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+    METADATA_ONLY 261.0220726627511..261.0220726627511 edge=insufficient_edge_evidence delta=null reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+    METADATA_ONLY 290.7648862554705..292.9683689621657 edge=insufficient_edge_evidence delta=null reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+    METADATA_ONLY 311.59317177870736..313.66001080675846 edge=insufficient_edge_evidence delta=9.489733162419743 reasons=[EDGE1_recurrence_insufficient, EDGE1_candidate_unresolved, EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+    METADATA_ONLY 364.6776492735936..367.6224941805791 edge=insufficient_edge_evidence delta=6.217081917169436 reasons=[EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved]
+    METADATA_ONLY 479.90595176752987..480.09408423587513 edge=insufficient_edge_evidence delta=null reasons=[EDGE1_recurrence_insufficient, EDGE2_recurrence_insufficient, contrast_not_edge_prominent]
+    METADATA_ONLY 548.2158476881807..564.7056215287787 edge=insufficient_edge_evidence delta=45.883432001244195 reasons=[EDGE2_recurrence_insufficient, EDGE2_candidate_unresolved, contrast_not_edge_prominent]
+
+ModalSynchronizedMetadataTest[jvm] > allAttributedStrikesUseRuntimeExtractorAndEvaluatorWithoutPcmReplay[jvm] PASSED
+
+MeasurementControllerTest[jvm] > overrunIsExplicitAndDoesNotPublishStaleFrequency[jvm] PASSED
+
+MeasurementControllerTest[jvm] > resumeAcceptsFreshStrikeAndIgnoresOldSessionFault[jvm] PASSED
+
+MeasurementControllerTest[jvm] > modalCommandsAndCaptureGenerationsKeepFamilyButNeverAnOldLugSeries[jvm] PASSED
+
+MeasurementControllerTest[jvm] > backgroundAlwaysReleasesCaptureEvenAfterOverrun[jvm] PASSED
+
+MeasurementControllerTest[jvm] > stoppingDiscardsQueuedPcmAndLateCallbacks[jvm] PASSED
+
+TuningTest[jvm] > synchronousPermissionFailureStaleRepliesAndAllCaptureIssuesCanResume[jvm] PASSED
+
+TuningTest[jvm] > configurationGuardAndDiameterResetPreserveReferencesOnRename[jvm] PASSED
+
+TuningTest[jvm] > repeatCorrectionAbandonAndBothFinishActionsPreserveTheRightData[jvm] PASSED
+
+TuningTest[jvm] > duplicatesLateEventsManualSelectionAndRejectionsNeverSkipALug[jvm] PASSED
+
+TuningTest[jvm] > diagramHasTheRealLugCountClockwiseWithLogoBetweenTheTopPair[jvm] PASSED
+
+TuningTest[jvm] > quickLongIncoherentSeriesAndMedian[jvm] PASSED
+
+TuningTest[jvm] > exactReferenceOutsideManualSelectorIsRetainedUntilAnExplicitChoice[jvm] PASSED
+
+TuningTest[jvm] > debugBlockResetKeepsSameLugAndReferenceButInvalidatesStableDraftAndLateEvents[jvm] PASSED
+
+TuningTest[jvm] > completeInjectedPcmJourneyIncludingLowCenterAndFarFromTarget[jvm] STANDARD_OUT
+    PCM injected complete: floor 18 / 3 lugs, repeat + both heads + 42 Hz center + correction + 120 Hz center; target=65.40639132514966; saved=120.00072026598241
+
+TuningTest[jvm] > completeInjectedPcmJourneyIncludingLowCenterAndFarFromTarget[jvm] PASSED
+
+TuningTest[jvm] > interruptionAndPcmGapRequireExplicitResumeWithEmptySeries[jvm] PASSED
+
+TuningTest[jvm] > stableDraftRefinesThenContradictionReconfirmsWithoutMovingAndRejectedStrikesDoNotCount[jvm] PASSED
+
+TuningTest[jvm] > tenWeakInjectedStrikesThenStrongerOctaveOnSameLugWithTargetIndependence[jvm] STANDARD_OUT
+    PCM lug targetMidi=28: ten weak=10 detected/0 rejected; stable on #3; ambiguous350700 rejected; stronger700 stable after 3; no advancement before Next
+    PCM lug targetMidi=60: ten weak=10 detected/0 rejected; stable on #3; ambiguous350700 rejected; stronger700 stable after 3; no advancement before Next
+
+TuningTest[jvm] > tenWeakInjectedStrikesThenStrongerOctaveOnSameLugWithTargetIndependence[jvm] PASSED
+
+BUILD SUCCESSFUL in 2s
+5 actionable tasks: 3 executed, 2 up-to-date

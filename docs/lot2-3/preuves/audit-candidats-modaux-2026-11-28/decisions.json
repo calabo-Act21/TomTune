@@ -1,0 +1,2780 @@
+{
+  "source": "versioned physical metadata only; NOT physical PCM replay",
+  "comparisonCommit": "3d26d6eefcef4ef3c5d51f830076b83288f7917c",
+  "manifest": "reprise-modale-2026-11-28/operator.json: EDGE1 generation 6, EDGE2 generation 15, CENTER generation 21; strikes 1..5 each",
+  "decision": "indeterminate",
+  "familyHz": null,
+  "observations": [
+    {
+      "position": "EDGE1",
+      "strikes": [
+        {
+          "strike": 1,
+          "captureUsable": true,
+          "resolvedHz": [
+            365.21879991911436,
+            548.2158476881807
+          ],
+          "issues": [
+            {
+              "hz": 108.5837296246345,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 436.8928868306353,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 159.55348985191037,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 125.14957026851827,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.688849828592956
+            },
+            {
+              "hz": 243.1859708962511,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 10.153269055409606
+            },
+            {
+              "hz": 173.76301731559633,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 15.876921152738277
+            },
+            {
+              "hz": 173.76301731559633,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 15.876921152738277
+            },
+            {
+              "hz": 189.23592610780096,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.439290755024855
+            },
+            {
+              "hz": 290.5678494750891,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 8.66167927222726
+            },
+            {
+              "hz": 219.46367204339714,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 8.1123338117114
+            },
+            {
+              "hz": 263.6398699624193,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.835273253389772
+            },
+            {
+              "hz": 263.6398699624193,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.835273253389772
+            }
+          ]
+        },
+        {
+          "strike": 2,
+          "captureUsable": true,
+          "resolvedHz": [
+            125.9070031516177,
+            243.77218372119327,
+            175.56038433787765,
+            365.63816230802166,
+            550.6502886320754
+          ],
+          "issues": [
+            {
+              "hz": 109.03171895004746,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 293.60914275888194,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 161.44092035995064,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 427.8728454631811,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 190.9450665600626,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.416415762998845
+            },
+            {
+              "hz": 221.3473625907169,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 29.11627233788463
+            },
+            {
+              "hz": 221.3473625907169,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 29.11627233788463
+            },
+            {
+              "hz": 264.9913941273802,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.30478104723924
+            },
+            {
+              "hz": 264.9913941273802,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.30478104723924
+            }
+          ]
+        },
+        {
+          "strike": 3,
+          "captureUsable": true,
+          "resolvedHz": [
+            364.6800110445757,
+            311.7828907659159,
+            480.09408423587513
+          ],
+          "issues": [
+            {
+              "hz": 243.1606672072146,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 290.17756718543865,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 161.01689680397024,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 124.80644402539248,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.800651711452661
+            },
+            {
+              "hz": 109.76376819792426,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.200296831414065
+            },
+            {
+              "hz": 109.76376819792426,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.200296831414065
+            },
+            {
+              "hz": 173.83032966714882,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 15.674243058983734
+            },
+            {
+              "hz": 173.83032966714882,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 15.674243058983734
+            },
+            {
+              "hz": 218.87087197829334,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.530983493713808
+            },
+            {
+              "hz": 188.67250377519514,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.414110249284976
+            },
+            {
+              "hz": 264.48089269535194,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.425253271721843
+            }
+          ]
+        },
+        {
+          "strike": 4,
+          "captureUsable": true,
+          "resolvedHz": [
+            364.6776492735936,
+            311.59317177870736,
+            479.90595176752987
+          ],
+          "issues": [
+            {
+              "hz": 243.25801759503892,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 290.12948596727273,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 160.615615449914,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 124.7371924818443,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.843105362059073
+            },
+            {
+              "hz": 110.25071147166236,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.124968318880487
+            },
+            {
+              "hz": 110.25071147166236,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.124968318880487
+            },
+            {
+              "hz": 173.6068828016985,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 15.70903549965188
+            },
+            {
+              "hz": 173.6068828016985,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 15.70903549965188
+            },
+            {
+              "hz": 188.5451274103165,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.409496203254266
+            },
+            {
+              "hz": 218.75001946618647,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.297019685521542
+            },
+            {
+              "hz": 264.2128654583052,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.76030757570107
+            }
+          ]
+        },
+        {
+          "strike": 5,
+          "captureUsable": true,
+          "resolvedHz": [
+            125.23500940663516,
+            365.13885370604936,
+            548.2242605982948
+          ],
+          "issues": [
+            {
+              "hz": 108.50822276445484,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 160.17151297609834,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 436.62834564856735,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 243.25320733539544,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 9.919747718733868
+            },
+            {
+              "hz": 174.1789918543298,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.14772700499787
+            },
+            {
+              "hz": 174.1789918543298,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.14772700499787
+            },
+            {
+              "hz": 189.24556724146692,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.461679732044259
+            },
+            {
+              "hz": 219.57757262072653,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 31.24460996085882
+            },
+            {
+              "hz": 219.57757262072653,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 31.24460996085882
+            },
+            {
+              "hz": 290.58971406130746,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 8.703127181261138
+            },
+            {
+              "hz": 313.17635750896085,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 12.852901514756745
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": "EDGE2",
+      "strikes": [
+        {
+          "strike": 1,
+          "captureUsable": true,
+          "resolvedHz": [
+            123.91328106239831,
+            171.05982816848604,
+            188.9339443180759,
+            365.2824480127432,
+            564.7056215287787
+          ],
+          "issues": [
+            {
+              "hz": 213.32942279904012,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 239.7284356750919,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.152621770755468
+            },
+            {
+              "hz": 292.22653785578524,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 19.816421275611226
+            },
+            {
+              "hz": 292.22653785578524,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 19.816421275611226
+            },
+            {
+              "hz": 259.27889233795133,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 24.9277385359116
+            },
+            {
+              "hz": 259.27889233795133,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 24.9277385359116
+            },
+            {
+              "hz": 311.8977394465769,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.379577582483851
+            }
+          ]
+        },
+        {
+          "strike": 2,
+          "captureUsable": true,
+          "resolvedHz": [
+            124.2799580856993,
+            240.1997137002944,
+            172.20816144333162,
+            189.61167464311364,
+            261.0220726627511,
+            561.1909256324772
+          ],
+          "issues": [
+            {
+              "hz": 425.8699660838942,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 220.9959686854297,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 294.0697217921169,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 11.188714162121432
+            },
+            {
+              "hz": 312.4293277303956,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.966034016194186
+            },
+            {
+              "hz": 312.4293277303956,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.966034016194186
+            },
+            {
+              "hz": 364.5320783503801,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.276541118089733
+            },
+            {
+              "hz": 338.2715930459746,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 23.042343912367766
+            },
+            {
+              "hz": 338.2715930459746,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 23.042343912367766
+            },
+            {
+              "hz": 338.2715930459746,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 23.042343912367766
+            }
+          ]
+        },
+        {
+          "strike": 3,
+          "captureUsable": true,
+          "resolvedHz": [
+            175.20224936650948,
+            191.15079709889682,
+            290.7648862554705,
+            367.6224941805791,
+            222.92605526593152
+          ],
+          "issues": [
+            {
+              "hz": 418.3029073001264,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 388.20057192746725,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 530.2700388856088,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 125.92376938710301,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.87661698838107
+            },
+            {
+              "hz": 243.35857506805456,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.75805105955785
+            },
+            {
+              "hz": 265.3882103189249,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 19.263473591803447
+            },
+            {
+              "hz": 265.3882103189249,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 19.263473591803447
+            },
+            {
+              "hz": 564.8391726705485,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 13.21969320915365
+            }
+          ]
+        },
+        {
+          "strike": 4,
+          "captureUsable": true,
+          "resolvedHz": [
+            173.96721015880863,
+            191.1137615605917,
+            292.9683689621657,
+            313.66001080675846
+          ],
+          "issues": [
+            {
+              "hz": 490.85801000114463,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 384.83884223146026,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 529.7047405130546,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 425.4413478139035,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 125.03744180753368,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.34275258576309
+            },
+            {
+              "hz": 242.43085670733117,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.576422566170324
+            },
+            {
+              "hz": 263.908161114944,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.316587975692737
+            },
+            {
+              "hz": 263.908161114944,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.316587975692737
+            },
+            {
+              "hz": 222.8754584783279,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 23.57865690809589
+            },
+            {
+              "hz": 222.8754584783279,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 23.57865690809589
+            }
+          ]
+        },
+        {
+          "strike": 5,
+          "captureUsable": true,
+          "resolvedHz": [
+            173.6710317482453,
+            190.85826632736087,
+            291.12378137966067,
+            313.14246048721895
+          ],
+          "issues": [
+            {
+              "hz": 385.54003283249534,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 492.30802042023555,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 423.3698827126512,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 224.3139700309632,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 530.1722096500382,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 124.94192598459829,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.469310236261443
+            },
+            {
+              "hz": 242.4407446795721,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.876206184949316
+            },
+            {
+              "hz": 263.9910186611883,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.985445154140532
+            },
+            {
+              "hz": 263.9910186611883,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.985445154140532
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": "CENTER",
+      "strikes": [
+        {
+          "strike": 1,
+          "captureUsable": true,
+          "resolvedHz": [
+            114.85161664769903,
+            237.36748550769076,
+            410.5953210904304,
+            479.4951337738959
+          ],
+          "issues": [
+            {
+              "hz": 166.48819959037502,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 260.534775454431,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 293.06683503685446,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.863331882632522
+            },
+            {
+              "hz": 186.38176589646906,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.100934946272236
+            },
+            {
+              "hz": 218.20785283380883,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.261295925063608
+            },
+            {
+              "hz": 310.23041615038807,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.42175164864329
+            },
+            {
+              "hz": 310.23041615038807,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.42175164864329
+            },
+            {
+              "hz": 550.3797682119493,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.429143503360997
+            },
+            {
+              "hz": 550.3797682119493,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.429143503360997
+            },
+            {
+              "hz": 570.5783129787515,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 17.0140534313733
+            },
+            {
+              "hz": 570.5783129787515,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 17.0140534313733
+            }
+          ]
+        },
+        {
+          "strike": 2,
+          "captureUsable": true,
+          "resolvedHz": [
+            114.5826464574024,
+            364.0951616437,
+            410.1870022316427,
+            479.932532317432
+          ],
+          "issues": [
+            {
+              "hz": 166.09579097451447,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 260.20085226947975,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 546.3676278257465,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 238.08914989125842,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 7.760817897983488
+            },
+            {
+              "hz": 292.76251724024144,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.049717953058476
+            },
+            {
+              "hz": 186.4902047925223,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 7.95089647401905
+            },
+            {
+              "hz": 218.04462779296267,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 19.53789837643751
+            },
+            {
+              "hz": 218.04462779296267,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 19.53789837643751
+            },
+            {
+              "hz": 309.98205534099225,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.46306533409547
+            },
+            {
+              "hz": 309.98205534099225,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.46306533409547
+            }
+          ]
+        },
+        {
+          "strike": 3,
+          "captureUsable": true,
+          "resolvedHz": [
+            114.62225694386474,
+            237.62152599819223,
+            186.49676957159917,
+            217.77883814973868,
+            364.22485360571113,
+            409.850107983955,
+            479.46199085856205
+          ],
+          "issues": [
+            {
+              "hz": 166.3808783168735,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 565.5358137544322,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 259.83470498049564,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 292.50718721262837,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.414018825033205
+            },
+            {
+              "hz": 309.80270091474773,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.864416141084497
+            },
+            {
+              "hz": 309.80270091474773,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.864416141084497
+            }
+          ]
+        },
+        {
+          "strike": 4,
+          "captureUsable": true,
+          "resolvedHz": [
+            114.68801427168508,
+            236.54842853238006,
+            410.5137420687031,
+            478.2742684714445,
+            366.70294086651387
+          ],
+          "issues": [
+            {
+              "hz": 166.5157926452707,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 292.80537660132904,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.156516700745408
+            },
+            {
+              "hz": 186.41713745069447,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 7.780300477093547
+            },
+            {
+              "hz": 217.8351618659435,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 7.752133722731401
+            },
+            {
+              "hz": 310.0871439037654,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.789472824665115
+            },
+            {
+              "hz": 310.0871439037654,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.789472824665115
+            },
+            {
+              "hz": 569.3747236941723,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.341406990767695
+            },
+            {
+              "hz": 569.3747236941723,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.341406990767695
+            },
+            {
+              "hz": 549.4871662224958,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.845270778844846
+            },
+            {
+              "hz": 549.4871662224958,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.845270778844846
+            }
+          ]
+        },
+        {
+          "strike": 5,
+          "captureUsable": true,
+          "resolvedHz": [
+            114.76562654249841,
+            410.791261811722,
+            478.9653930334259
+          ],
+          "issues": [
+            {
+              "hz": 166.679355671824,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 260.9664824344932,
+              "reason": "NO_LATE_CONTINUITY",
+              "supportHalfWidthHz": 0.0
+            },
+            {
+              "hz": 293.18712337387376,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.369813451131613
+            },
+            {
+              "hz": 218.2426342922289,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.373058948076743
+            },
+            {
+              "hz": 186.31640680142576,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.40257670594566
+            },
+            {
+              "hz": 237.303719402646,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 19.06888202656686
+            },
+            {
+              "hz": 237.303719402646,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 19.06888202656686
+            },
+            {
+              "hz": 310.076730494698,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.402275693852552
+            },
+            {
+              "hz": 310.076730494698,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.402275693852552
+            },
+            {
+              "hz": 549.7254743140745,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 12.234822243459584
+            },
+            {
+              "hz": 570.4607495663482,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 17.352694055286
+            },
+            {
+              "hz": 570.4607495663482,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 17.352694055286
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "lowHz": 123.91328106239831,
+      "highHz": 125.9070031516177,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": -20.447489970289585,
+      "edgeReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved"
+      ],
+      "contrastReasons": [
+        "contrast_evidence_insufficient"
+      ],
+      "reasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_evidence_insufficient"
+      ],
+      "baselineReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_evidence_insufficient"
+      ],
+      "addedReasons": [],
+      "removedReasons": [],
+      "centerBandLowHz": 108.84703455771503,
+      "centerBandHighHz": 141.4145937737568,
+      "contrastLower": 1.0062080537995615,
+      "contrastUpper": 2.4550360015662336,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [
+            125.9070031516177,
+            125.23500940663516
+          ],
+          "recurrence": 2,
+          "spreadCents": 9.264728085080021,
+          "ambiguousObservations": 3,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 3,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 125.14957026851827,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.688849828592956
+            },
+            {
+              "strike": 3,
+              "hz": 124.80644402539248,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.800651711452661
+            },
+            {
+              "strike": 3,
+              "hz": 109.76376819792426,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.200296831414065
+            },
+            {
+              "strike": 3,
+              "hz": 109.76376819792426,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.200296831414065
+            },
+            {
+              "strike": 4,
+              "hz": 124.7371924818443,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.843105362059073
+            },
+            {
+              "strike": 4,
+              "hz": 110.25071147166236,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.124968318880487
+            },
+            {
+              "strike": 4,
+              "hz": 110.25071147166236,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.124968318880487
+            }
+          ],
+          "energyLower": 0.8048068970089386,
+          "energyUpper": 0.8048068970089386,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            123.91328106239831,
+            124.2799580856993
+          ],
+          "recurrence": 2,
+          "spreadCents": 5.115402915758086,
+          "ambiguousObservations": 3,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 2,
+          "unresolvedEvidence": [
+            {
+              "strike": 3,
+              "hz": 125.92376938710301,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.87661698838107
+            },
+            {
+              "strike": 4,
+              "hz": 125.03744180753368,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.34275258576309
+            },
+            {
+              "strike": 5,
+              "hz": 124.94192598459829,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.469310236261443
+            }
+          ],
+          "energyLower": 0.8209531805233504,
+          "energyUpper": 0.8209531805233504,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.32781877597538195,
+          "energyUpper": 0.7998414383286755,
+          "centerState": "unresolved_with_energy_enclosure"
+        }
+      ]
+    },
+    {
+      "lowHz": 171.05982816848604,
+      "highHz": 175.56038433787765,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": -18.73224054446899,
+      "edgeReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_interstrike_dispersion"
+      ],
+      "contrastReasons": [
+        "contrast_not_edge_prominent"
+      ],
+      "reasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_interstrike_dispersion",
+        "contrast_not_edge_prominent"
+      ],
+      "baselineReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_interstrike_dispersion",
+        "contrast_not_edge_prominent"
+      ],
+      "addedReasons": [],
+      "removedReasons": [],
+      "centerBandLowHz": 153.6052375829019,
+      "centerBandHighHz": 193.7175308187759,
+      "contrastLower": 0.6196254866980033,
+      "contrastUpper": 0.865953193197508,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [
+            175.56038433787765
+          ],
+          "recurrence": 1,
+          "spreadCents": 0.0,
+          "ambiguousObservations": 5,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 4,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 173.76301731559633,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 15.876921152738277
+            },
+            {
+              "strike": 1,
+              "hz": 173.76301731559633,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 15.876921152738277
+            },
+            {
+              "strike": 1,
+              "hz": 189.23592610780096,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.439290755024855
+            },
+            {
+              "strike": 2,
+              "hz": 190.9450665600626,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.416415762998845
+            },
+            {
+              "strike": 3,
+              "hz": 173.83032966714882,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 15.674243058983734
+            },
+            {
+              "strike": 3,
+              "hz": 173.83032966714882,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 15.674243058983734
+            },
+            {
+              "strike": 3,
+              "hz": 188.67250377519514,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.414110249284976
+            },
+            {
+              "strike": 4,
+              "hz": 173.6068828016985,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 15.70903549965188
+            },
+            {
+              "strike": 4,
+              "hz": 173.6068828016985,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 15.70903549965188
+            },
+            {
+              "strike": 4,
+              "hz": 188.5451274103165,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.409496203254266
+            },
+            {
+              "strike": 5,
+              "hz": 174.1789918543298,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.14772700499787
+            },
+            {
+              "strike": 5,
+              "hz": 174.1789918543298,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.14772700499787
+            },
+            {
+              "strike": 5,
+              "hz": 189.24556724146692,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.461679732044259
+            }
+          ],
+          "energyLower": 0.016943117675205663,
+          "energyUpper": 0.016943117675205663,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            171.05982816848604,
+            172.20816144333162,
+            175.20224936650948,
+            173.96721015880863,
+            173.6710317482453
+          ],
+          "recurrence": 5,
+          "spreadCents": 41.42436174992115,
+          "ambiguousObservations": 0,
+          "reasons": [
+            "interstrike_dispersion"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.026472950747140237,
+          "energyUpper": 0.026472950747140237,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.019565858534043478,
+          "energyUpper": 0.0273441264746805,
+          "centerState": "unresolved_with_energy_enclosure"
+        }
+      ]
+    },
+    {
+      "lowHz": 188.9339443180759,
+      "highHz": 191.15079709889682,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": null,
+      "edgeReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_interstrike_dispersion"
+      ],
+      "contrastReasons": [
+        "contrast_not_edge_prominent"
+      ],
+      "reasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_interstrike_dispersion",
+        "contrast_not_edge_prominent"
+      ],
+      "baselineReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_interstrike_dispersion",
+        "contrast_not_edge_prominent"
+      ],
+      "addedReasons": [],
+      "removedReasons": [],
+      "centerBandLowHz": 170.5738889184695,
+      "centerBandHighHz": 210.13986415568655,
+      "contrastLower": 0.30544184088406295,
+      "contrastUpper": 0.538600380023538,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 5,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 3,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 173.76301731559633,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 15.876921152738277
+            },
+            {
+              "strike": 1,
+              "hz": 173.76301731559633,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 15.876921152738277
+            },
+            {
+              "strike": 1,
+              "hz": 189.23592610780096,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.439290755024855
+            },
+            {
+              "strike": 2,
+              "hz": 190.9450665600626,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.416415762998845
+            },
+            {
+              "strike": 2,
+              "hz": 221.3473625907169,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 29.11627233788463
+            },
+            {
+              "strike": 2,
+              "hz": 221.3473625907169,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 29.11627233788463
+            },
+            {
+              "strike": 3,
+              "hz": 173.83032966714882,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 15.674243058983734
+            },
+            {
+              "strike": 3,
+              "hz": 173.83032966714882,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 15.674243058983734
+            },
+            {
+              "strike": 3,
+              "hz": 188.67250377519514,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.414110249284976
+            },
+            {
+              "strike": 4,
+              "hz": 173.6068828016985,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 15.70903549965188
+            },
+            {
+              "strike": 4,
+              "hz": 173.6068828016985,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 15.70903549965188
+            },
+            {
+              "strike": 4,
+              "hz": 188.5451274103165,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.409496203254266
+            },
+            {
+              "strike": 5,
+              "hz": 174.1789918543298,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.14772700499787
+            },
+            {
+              "strike": 5,
+              "hz": 174.1789918543298,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.14772700499787
+            },
+            {
+              "strike": 5,
+              "hz": 189.24556724146692,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.461679732044259
+            },
+            {
+              "strike": 5,
+              "hz": 219.57757262072653,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 31.24460996085882
+            },
+            {
+              "strike": 5,
+              "hz": 219.57757262072653,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 31.24460996085882
+            }
+          ],
+          "energyLower": null,
+          "energyUpper": null,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            188.9339443180759,
+            189.61167464311364,
+            191.15079709889682,
+            191.1137615605917,
+            190.85826632736087
+          ],
+          "recurrence": 5,
+          "spreadCents": 20.195151860282785,
+          "ambiguousObservations": 0,
+          "reasons": [
+            "interstrike_dispersion"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.009351358321553212,
+          "energyUpper": 0.009351358321553212,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [
+            186.49676957159917
+          ],
+          "recurrence": 1,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.017362331458333796,
+          "energyUpper": 0.03061583931817227,
+          "centerState": "unresolved_with_energy_enclosure"
+        }
+      ]
+    },
+    {
+      "lowHz": 222.92605526593152,
+      "highHz": 222.92605526593152,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": null,
+      "edgeReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved"
+      ],
+      "contrastReasons": [
+        "contrast_not_edge_prominent"
+      ],
+      "reasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_not_edge_prominent"
+      ],
+      "baselineReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE2_recurrence_insufficient",
+        "contrast_not_edge_prominent"
+      ],
+      "addedReasons": [
+        "EDGE1_candidate_unresolved",
+        "EDGE2_candidate_unresolved"
+      ],
+      "removedReasons": [],
+      "centerBandLowHz": 202.84403162129212,
+      "centerBandHighHz": 243.6106830162466,
+      "contrastLower": 0.17562167036415138,
+      "contrastUpper": 0.20719052491673584,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 5,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 243.1859708962511,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 10.153269055409606
+            },
+            {
+              "strike": 1,
+              "hz": 219.46367204339714,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 8.1123338117114
+            },
+            {
+              "strike": 2,
+              "hz": 221.3473625907169,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 29.11627233788463
+            },
+            {
+              "strike": 2,
+              "hz": 221.3473625907169,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 29.11627233788463
+            },
+            {
+              "strike": 3,
+              "hz": 218.87087197829334,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.530983493713808
+            },
+            {
+              "strike": 4,
+              "hz": 218.75001946618647,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.297019685521542
+            },
+            {
+              "strike": 5,
+              "hz": 243.25320733539544,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 9.919747718733868
+            },
+            {
+              "strike": 5,
+              "hz": 219.57757262072653,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 31.24460996085882
+            },
+            {
+              "strike": 5,
+              "hz": 219.57757262072653,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 31.24460996085882
+            }
+          ],
+          "energyLower": null,
+          "energyUpper": null,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            222.92605526593152
+          ],
+          "recurrence": 1,
+          "spreadCents": 0.0,
+          "ambiguousObservations": 4,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 239.7284356750919,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.152621770755468
+            },
+            {
+              "strike": 3,
+              "hz": 243.35857506805456,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.75805105955785
+            },
+            {
+              "strike": 4,
+              "hz": 242.43085670733117,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.576422566170324
+            },
+            {
+              "strike": 4,
+              "hz": 222.8754584783279,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 23.57865690809589
+            },
+            {
+              "strike": 4,
+              "hz": 222.8754584783279,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 23.57865690809589
+            },
+            {
+              "strike": 5,
+              "hz": 242.4407446795721,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.876206184949316
+            }
+          ],
+          "energyLower": 0.006743260338789275,
+          "energyUpper": 0.006743260338789275,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [
+            217.77883814973868
+          ],
+          "recurrence": 1,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.03254618106450189,
+          "energyUpper": 0.03839651635704826,
+          "centerState": "unresolved_with_energy_enclosure"
+        }
+      ]
+    },
+    {
+      "lowHz": 240.1997137002944,
+      "highHz": 243.77218372119327,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": -25.558897560693488,
+      "edgeReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved"
+      ],
+      "contrastReasons": [
+        "contrast_not_edge_prominent"
+      ],
+      "reasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_not_edge_prominent"
+      ],
+      "baselineReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_not_edge_prominent"
+      ],
+      "addedReasons": [],
+      "removedReasons": [],
+      "centerBandLowHz": 219.242643155945,
+      "centerBandHighHz": 265.5691824815287,
+      "contrastLower": 1.0834307261771678,
+      "contrastUpper": 1.334795947547456,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [
+            243.77218372119327
+          ],
+          "recurrence": 1,
+          "spreadCents": 0.0,
+          "ambiguousObservations": 5,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 2,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 243.1859708962511,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 10.153269055409606
+            },
+            {
+              "strike": 1,
+              "hz": 219.46367204339714,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 8.1123338117114
+            },
+            {
+              "strike": 1,
+              "hz": 263.6398699624193,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.835273253389772
+            },
+            {
+              "strike": 1,
+              "hz": 263.6398699624193,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.835273253389772
+            },
+            {
+              "strike": 2,
+              "hz": 221.3473625907169,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 29.11627233788463
+            },
+            {
+              "strike": 2,
+              "hz": 221.3473625907169,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 29.11627233788463
+            },
+            {
+              "strike": 2,
+              "hz": 264.9913941273802,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.30478104723924
+            },
+            {
+              "strike": 2,
+              "hz": 264.9913941273802,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.30478104723924
+            },
+            {
+              "strike": 3,
+              "hz": 218.87087197829334,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.530983493713808
+            },
+            {
+              "strike": 3,
+              "hz": 264.48089269535194,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.425253271721843
+            },
+            {
+              "strike": 4,
+              "hz": 218.75001946618647,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.297019685521542
+            },
+            {
+              "strike": 4,
+              "hz": 264.2128654583052,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.76030757570107
+            },
+            {
+              "strike": 5,
+              "hz": 243.25320733539544,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 9.919747718733868
+            },
+            {
+              "strike": 5,
+              "hz": 219.57757262072653,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 31.24460996085882
+            },
+            {
+              "strike": 5,
+              "hz": 219.57757262072653,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 31.24460996085882
+            }
+          ],
+          "energyLower": 0.0496105286897886,
+          "energyUpper": 0.0496105286897886,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            240.1997137002944
+          ],
+          "recurrence": 1,
+          "spreadCents": 0.0,
+          "ambiguousObservations": 4,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 3,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 239.7284356750919,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.152621770755468
+            },
+            {
+              "strike": 1,
+              "hz": 259.27889233795133,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 24.9277385359116
+            },
+            {
+              "strike": 1,
+              "hz": 259.27889233795133,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 24.9277385359116
+            },
+            {
+              "strike": 3,
+              "hz": 243.35857506805456,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.75805105955785
+            },
+            {
+              "strike": 3,
+              "hz": 265.3882103189249,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 19.263473591803447
+            },
+            {
+              "strike": 3,
+              "hz": 265.3882103189249,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 19.263473591803447
+            },
+            {
+              "strike": 4,
+              "hz": 242.43085670733117,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.576422566170324
+            },
+            {
+              "strike": 4,
+              "hz": 263.908161114944,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.316587975692737
+            },
+            {
+              "strike": 4,
+              "hz": 263.908161114944,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.316587975692737
+            },
+            {
+              "strike": 4,
+              "hz": 222.8754584783279,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 23.57865690809589
+            },
+            {
+              "strike": 4,
+              "hz": 222.8754584783279,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 23.57865690809589
+            },
+            {
+              "strike": 5,
+              "hz": 242.4407446795721,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.876206184949316
+            },
+            {
+              "strike": 5,
+              "hz": 263.9910186611883,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.985445154140532
+            },
+            {
+              "strike": 5,
+              "hz": 263.9910186611883,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.985445154140532
+            }
+          ],
+          "energyLower": 0.039551378619591196,
+          "energyUpper": 0.039551378619591196,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [
+            237.36748550769076,
+            237.62152599819223,
+            236.54842853238006
+          ],
+          "recurrence": 3,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.029631029890570613,
+          "energyUpper": 0.03650568297905515,
+          "centerState": "resolved_family_observed"
+        }
+      ]
+    },
+    {
+      "lowHz": 261.0220726627511,
+      "highHz": 261.0220726627511,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": null,
+      "edgeReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved"
+      ],
+      "contrastReasons": [
+        "contrast_not_edge_prominent"
+      ],
+      "reasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_not_edge_prominent"
+      ],
+      "baselineReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE2_recurrence_insufficient",
+        "contrast_not_edge_prominent"
+      ],
+      "addedReasons": [
+        "EDGE1_candidate_unresolved",
+        "EDGE2_candidate_unresolved"
+      ],
+      "removedReasons": [],
+      "centerBandLowHz": 239.0101855765567,
+      "centerBandHighHz": 283.7395433671139,
+      "contrastLower": 0.20266779954961564,
+      "contrastUpper": 0.6468726044917532,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 5,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 243.1859708962511,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 10.153269055409606
+            },
+            {
+              "strike": 1,
+              "hz": 263.6398699624193,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.835273253389772
+            },
+            {
+              "strike": 1,
+              "hz": 263.6398699624193,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.835273253389772
+            },
+            {
+              "strike": 2,
+              "hz": 264.9913941273802,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.30478104723924
+            },
+            {
+              "strike": 2,
+              "hz": 264.9913941273802,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.30478104723924
+            },
+            {
+              "strike": 3,
+              "hz": 264.48089269535194,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.425253271721843
+            },
+            {
+              "strike": 4,
+              "hz": 264.2128654583052,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.76030757570107
+            },
+            {
+              "strike": 5,
+              "hz": 243.25320733539544,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 9.919747718733868
+            }
+          ],
+          "energyLower": null,
+          "energyUpper": null,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            261.0220726627511
+          ],
+          "recurrence": 1,
+          "spreadCents": 0.0,
+          "ambiguousObservations": 4,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 239.7284356750919,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.152621770755468
+            },
+            {
+              "strike": 1,
+              "hz": 259.27889233795133,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 24.9277385359116
+            },
+            {
+              "strike": 1,
+              "hz": 259.27889233795133,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 24.9277385359116
+            },
+            {
+              "strike": 3,
+              "hz": 243.35857506805456,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.75805105955785
+            },
+            {
+              "strike": 3,
+              "hz": 265.3882103189249,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 19.263473591803447
+            },
+            {
+              "strike": 3,
+              "hz": 265.3882103189249,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 19.263473591803447
+            },
+            {
+              "strike": 4,
+              "hz": 242.43085670733117,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.576422566170324
+            },
+            {
+              "strike": 4,
+              "hz": 263.908161114944,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.316587975692737
+            },
+            {
+              "strike": 4,
+              "hz": 263.908161114944,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.316587975692737
+            },
+            {
+              "strike": 5,
+              "hz": 242.4407446795721,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 8.876206184949316
+            },
+            {
+              "strike": 5,
+              "hz": 263.9910186611883,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.985445154140532
+            },
+            {
+              "strike": 5,
+              "hz": 263.9910186611883,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.985445154140532
+            }
+          ],
+          "energyLower": 0.006050581801793206,
+          "energyUpper": 0.006050581801793206,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.00935359104679837,
+          "energyUpper": 0.029854677532589222,
+          "centerState": "unresolved_with_energy_enclosure"
+        }
+      ]
+    },
+    {
+      "lowHz": 290.7648862554705,
+      "highHz": 292.9683689621657,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": null,
+      "edgeReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_candidate_unresolved"
+      ],
+      "contrastReasons": [
+        "contrast_not_edge_prominent"
+      ],
+      "reasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_candidate_unresolved",
+        "contrast_not_edge_prominent"
+      ],
+      "baselineReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_not_edge_prominent"
+      ],
+      "addedReasons": [
+        "EDGE1_candidate_unresolved"
+      ],
+      "removedReasons": [],
+      "centerBandLowHz": 267.24629131570487,
+      "centerBandHighHz": 317.39052713198544,
+      "contrastLower": 0.39201352990198524,
+      "contrastUpper": 0.4189851597712258,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 5,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 290.5678494750891,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 8.66167927222726
+            },
+            {
+              "strike": 1,
+              "hz": 263.6398699624193,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.835273253389772
+            },
+            {
+              "strike": 1,
+              "hz": 263.6398699624193,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.835273253389772
+            },
+            {
+              "strike": 2,
+              "hz": 264.9913941273802,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.30478104723924
+            },
+            {
+              "strike": 2,
+              "hz": 264.9913941273802,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.30478104723924
+            },
+            {
+              "strike": 3,
+              "hz": 264.48089269535194,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.425253271721843
+            },
+            {
+              "strike": 4,
+              "hz": 264.2128654583052,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 9.76030757570107
+            },
+            {
+              "strike": 5,
+              "hz": 290.58971406130746,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 8.703127181261138
+            },
+            {
+              "strike": 5,
+              "hz": 313.17635750896085,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 12.852901514756745
+            }
+          ],
+          "energyLower": null,
+          "energyUpper": null,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            290.7648862554705,
+            292.9683689621657,
+            291.12378137966067
+          ],
+          "recurrence": 3,
+          "spreadCents": 13.070224707717445,
+          "ambiguousObservations": 5,
+          "reasons": [
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 1,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 292.22653785578524,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 19.816421275611226
+            },
+            {
+              "strike": 1,
+              "hz": 292.22653785578524,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 19.816421275611226
+            },
+            {
+              "strike": 1,
+              "hz": 311.8977394465769,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.379577582483851
+            },
+            {
+              "strike": 2,
+              "hz": 294.0697217921169,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 11.188714162121432
+            },
+            {
+              "strike": 2,
+              "hz": 312.4293277303956,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.966034016194186
+            },
+            {
+              "strike": 2,
+              "hz": 312.4293277303956,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.966034016194186
+            },
+            {
+              "strike": 3,
+              "hz": 265.3882103189249,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 19.263473591803447
+            },
+            {
+              "strike": 3,
+              "hz": 265.3882103189249,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 19.263473591803447
+            },
+            {
+              "strike": 4,
+              "hz": 263.908161114944,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.316587975692737
+            },
+            {
+              "strike": 4,
+              "hz": 263.908161114944,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.316587975692737
+            },
+            {
+              "strike": 5,
+              "hz": 263.9910186611883,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 18.985445154140532
+            },
+            {
+              "strike": 5,
+              "hz": 263.9910186611883,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 18.985445154140532
+            }
+          ],
+          "energyLower": 0.017539941889647036,
+          "energyUpper": 0.017539941889647036,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.04186291920034636,
+          "energyUpper": 0.0447432054042434,
+          "centerState": "unresolved_with_energy_enclosure"
+        }
+      ]
+    },
+    {
+      "lowHz": 311.59317177870736,
+      "highHz": 313.66001080675846,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": 9.489733162419743,
+      "edgeReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved"
+      ],
+      "contrastReasons": [
+        "contrast_not_edge_prominent"
+      ],
+      "reasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_not_edge_prominent"
+      ],
+      "baselineReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE1_candidate_unresolved",
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_not_edge_prominent"
+      ],
+      "addedReasons": [],
+      "removedReasons": [],
+      "centerBandLowHz": 287.0194600700975,
+      "centerBandHighHz": 339.18629642101206,
+      "contrastLower": 0.0593337518709887,
+      "contrastUpper": 0.06941447413974537,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [
+            311.7828907659159,
+            311.59317177870736
+          ],
+          "recurrence": 2,
+          "spreadCents": 1.0537715523111508,
+          "ambiguousObservations": 2,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 1,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 290.5678494750891,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 8.66167927222726
+            },
+            {
+              "strike": 5,
+              "hz": 290.58971406130746,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 8.703127181261138
+            },
+            {
+              "strike": 5,
+              "hz": 313.17635750896085,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 12.852901514756745
+            }
+          ],
+          "energyLower": 0.008365540247891854,
+          "energyUpper": 0.008365540247891854,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            313.66001080675846,
+            313.14246048721895
+          ],
+          "recurrence": 2,
+          "spreadCents": 2.858957901258546,
+          "ambiguousObservations": 2,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 2,
+          "unresolvedEvidence": [
+            {
+              "strike": 1,
+              "hz": 292.22653785578524,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 19.816421275611226
+            },
+            {
+              "strike": 1,
+              "hz": 292.22653785578524,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 19.816421275611226
+            },
+            {
+              "strike": 1,
+              "hz": 311.8977394465769,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 6.379577582483851
+            },
+            {
+              "strike": 2,
+              "hz": 294.0697217921169,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 11.188714162121432
+            },
+            {
+              "strike": 2,
+              "hz": 312.4293277303956,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 16.966034016194186
+            },
+            {
+              "strike": 2,
+              "hz": 312.4293277303956,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 16.966034016194186
+            },
+            {
+              "strike": 2,
+              "hz": 338.2715930459746,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 23.042343912367766
+            },
+            {
+              "strike": 2,
+              "hz": 338.2715930459746,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 23.042343912367766
+            },
+            {
+              "strike": 2,
+              "hz": 338.2715930459746,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 23.042343912367766
+            }
+          ],
+          "energyLower": 0.0026939150278541364,
+          "energyUpper": 0.0026939150278541364,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.03880912534798925,
+          "energyUpper": 0.04540274199601608,
+          "centerState": "unresolved_with_energy_enclosure"
+        }
+      ]
+    },
+    {
+      "lowHz": 364.6776492735936,
+      "highHz": 367.6224941805791,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": 6.217081917169436,
+      "edgeReasons": [
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved"
+      ],
+      "contrastReasons": [],
+      "reasons": [
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved"
+      ],
+      "baselineReasons": [
+        "EDGE2_recurrence_insufficient"
+      ],
+      "addedReasons": [
+        "EDGE2_candidate_unresolved"
+      ],
+      "removedReasons": [],
+      "centerBandLowHz": 337.41479052464297,
+      "centerBandHighHz": 396.0282738103554,
+      "contrastLower": 1.986162049616082,
+      "contrastUpper": 2.207687147164071,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [
+            365.21879991911436,
+            365.63816230802166,
+            364.6800110445757,
+            364.6776492735936,
+            365.13885370604936
+          ],
+          "recurrence": 5,
+          "spreadCents": 4.553848628753477,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.012334214159957073,
+          "energyUpper": 0.012334214159957073,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            365.2824480127432,
+            367.6224941805791
+          ],
+          "recurrence": 2,
+          "spreadCents": 11.055134534245362,
+          "ambiguousObservations": 1,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [
+            {
+              "strike": 2,
+              "hz": 364.5320783503801,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 10.276541118089733
+            },
+            {
+              "strike": 2,
+              "hz": 338.2715930459746,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 23.042343912367766
+            },
+            {
+              "strike": 2,
+              "hz": 338.2715930459746,
+              "reason": "NEARBY_RESONANCE",
+              "supportHalfWidthHz": 23.042343912367766
+            },
+            {
+              "strike": 2,
+              "hz": 338.2715930459746,
+              "reason": "UNRESOLVED_ENTRY",
+              "supportHalfWidthHz": 23.042343912367766
+            }
+          ],
+          "energyLower": 0.006700256639961743,
+          "energyUpper": 0.006700256639961743,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [
+            364.0951616437,
+            364.22485360571113,
+            366.70294086651387
+          ],
+          "recurrence": 3,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.0030349665479407683,
+          "energyUpper": 0.003373469270172028,
+          "centerState": "resolved_family_observed"
+        }
+      ]
+    },
+    {
+      "lowHz": 479.90595176752987,
+      "highHz": 480.09408423587513,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": null,
+      "edgeReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE2_recurrence_insufficient"
+      ],
+      "contrastReasons": [
+        "contrast_not_edge_prominent"
+      ],
+      "reasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE2_recurrence_insufficient",
+        "contrast_not_edge_prominent"
+      ],
+      "baselineReasons": [
+        "EDGE1_recurrence_insufficient",
+        "EDGE2_recurrence_insufficient",
+        "contrast_not_edge_prominent"
+      ],
+      "addedReasons": [],
+      "removedReasons": [],
+      "centerBandLowHz": 446.8058716077644,
+      "centerBandHighHz": 514.5014644264896,
+      "contrastLower": 0.5414957994474295,
+      "contrastUpper": 0.5884297435671698,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [
+            480.09408423587513,
+            479.90595176752987
+          ],
+          "recurrence": 2,
+          "spreadCents": 0.6785444310182596,
+          "ambiguousObservations": 0,
+          "reasons": [
+            "recurrence_insufficient"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.0017413877111048404,
+          "energyUpper": 0.0017413877111048404,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [
+            "recurrence_insufficient"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": null,
+          "energyUpper": null,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [
+            479.4951337738959,
+            479.932532317432,
+            479.46199085856205,
+            478.2742684714445,
+            478.9653930334259
+          ],
+          "recurrence": 5,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.002959380843918981,
+          "energyUpper": 0.0032158840620404496,
+          "centerState": "resolved_family_observed"
+        }
+      ]
+    },
+    {
+      "lowHz": 548.2158476881807,
+      "highHz": 564.7056215287787,
+      "edgeStatus": "insufficient_edge_evidence",
+      "edgeDifferenceCents": 45.883432001244195,
+      "edgeReasons": [
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved"
+      ],
+      "contrastReasons": [
+        "contrast_not_edge_prominent"
+      ],
+      "reasons": [
+        "EDGE2_recurrence_insufficient",
+        "EDGE2_candidate_unresolved",
+        "contrast_not_edge_prominent"
+      ],
+      "baselineReasons": [
+        "EDGE2_recurrence_insufficient",
+        "contrast_not_edge_prominent"
+      ],
+      "addedReasons": [
+        "EDGE2_candidate_unresolved"
+      ],
+      "removedReasons": [],
+      "centerBandLowHz": 511.65533308298427,
+      "centerBandHighHz": 603.6279610030738,
+      "contrastLower": 0.20409930586624322,
+      "contrastUpper": 0.2127247978047863,
+      "positions": [
+        {
+          "position": "EDGE1",
+          "usableCaptures": 5,
+          "frequencies": [
+            548.2158476881807,
+            550.6502886320754,
+            548.2242605982948
+          ],
+          "recurrence": 3,
+          "spreadCents": 7.670805038691698,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.00303894792040954,
+          "energyUpper": 0.00303894792040954,
+          "centerState": null
+        },
+        {
+          "position": "EDGE2",
+          "usableCaptures": 5,
+          "frequencies": [
+            564.7056215287787,
+            561.1909256324772
+          ],
+          "recurrence": 2,
+          "spreadCents": 10.80877455114633,
+          "ambiguousObservations": 1,
+          "reasons": [
+            "recurrence_insufficient",
+            "candidate_unresolved"
+          ],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [
+            {
+              "strike": 3,
+              "hz": 564.8391726705485,
+              "reason": "WIDE_PEAK",
+              "supportHalfWidthHz": 13.21969320915365
+            }
+          ],
+          "energyLower": 0.00126389390461274,
+          "energyUpper": 0.00126389390461274,
+          "centerState": null
+        },
+        {
+          "position": "CENTER",
+          "usableCaptures": 5,
+          "frequencies": [],
+          "recurrence": 0,
+          "spreadCents": null,
+          "ambiguousObservations": 0,
+          "reasons": [],
+          "baselineAmbiguousObservations": 0,
+          "unresolvedEvidence": [],
+          "energyLower": 0.005941450727209494,
+          "energyUpper": 0.0061925438660777946,
+          "centerState": "unresolved_with_energy_enclosure"
+        }
+      ]
+    }
+  ]
+}

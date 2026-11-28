@@ -61,6 +61,24 @@ class ModalReplayTest {
                 File(directory).apply { mkdirs() }.resolve("modal-injected-$rate.log").writeText(lines.joinToString("\n") + "\n")
             }
             lines.filter { it.startsWith("RESULT") }.forEach(::println)
+            assertFalse(lines.any { "config=lot0 " in it || "config=band80_700 " in it || "phase=paired " in it })
+        }
+    }
+    @Test fun optionalHistoricalComparisonsPreserveAllAEvents() {
+        for (historical in listOf(false, true)) {
+            val lines = mutableListOf<String>()
+            val modal = ModalDiagnostic({ lines.add(it) })
+            val comparison = LugDiagnosticComparison(modal, historical) { lines.add(it) }
+            val plain = TomStrikeAnalyzer(lugAnalysisParameters())
+            for (offset in 0 until 400) {
+                val block = PcmBlock(ModalPcmFixture.block(ModalPosition.MEASURE, offset % 200 * 80, 80, 8000), 8000, offset * 80L)
+                assertEquals(plain.accept(block), comparison.accept(block))
+            }
+            assertEquals(plain.finish(), comparison.finish())
+            assertTrue(lines.any { "MODAL Selection" in it })
+            assertEquals(historical, lines.any { "config=lot0 " in it })
+            assertEquals(historical, lines.any { "config=band80_700 " in it })
+            assertEquals(historical, lines.any { "phase=paired " in it })
         }
     }
     @Test fun cueWithoutImpactStillHasBoundedPreAndPostMetadataAndInFlightCalibrationIsIgnored() {

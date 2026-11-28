@@ -16,7 +16,23 @@ enum class ModalRejection { LOW_SIGNAL, SATURATION, TRAJECTORY_LOST, COMPETING_M
 enum class ModalPosition { EDGE1, EDGE2, CENTER, MEASURE }
 enum class ModalCandidateReason { WIDE_PEAK, MISSING_PEAK_EVIDENCE, LOW_SNR, LOW_WINDOW_QUALITY,
     NEARBY_RESONANCE, BRANCH_OR_SHARED_PEAK, UNRESOLVED_ENTRY, EXCESSIVE_TRAVEL, NO_LATE_CONTINUITY }
-data class ModalCandidateIssue(val hz: Double, val firstWindow: Int, val reason: ModalCandidateReason)
+data class ModalCandidateIssue(val hz: Double, val firstWindow: Int, val reason: ModalCandidateReason,
+    val supportHalfWidthHz: Double = 0.0)
+
+/** Same conservative competitor neighbourhood in preparation and measurement.
+ * Frequency proximity OR overlap of spectral supports; never the observed min/max alone.
+ * 128 ms provides 7.8125 Hz resolution, regardless of the zero-padded FFT grid.
+ */
+class ModalCompetition(private val rules: ModalRules = ModalRules()) {
+    fun concerns(issue: ModalCandidateIssue, lowHz: Double, highHz: Double = lowHz): Boolean {
+        if (issue.reason == ModalCandidateReason.NO_LATE_CONTINUITY) return false
+        val slack = 2.0.pow(rules.familyRangeCents / 1200)
+        val halfResolution = 8000.0 / 1024 / 2
+        val support = maxOf(issue.supportHalfWidthHz, halfResolution)
+        return issue.hz in lowHz / slack..highHz * slack ||
+            (issue.hz + support >= lowHz - halfResolution && issue.hz - support <= highHz + halfResolution)
+    }
+}
 data class ModalTrajectory(val points: List<DiagnosticPeak>, val firstWindow: Int) {
     val hz get() = points.last().hz
     val driftCents get() = cents(hz, points.first().hz)
@@ -79,7 +95,8 @@ class ModalTrajectoryExtractor(private val rules: ModalRules = ModalRules()) {
                 if (nearEntry.size > 1 || nearEntry.any { it.widthHz > rules.maximumWidthHz })
                     reasons.add(ModalCandidateReason.UNRESOLVED_ENTRY)
             }
-            reasons.forEach { issues.add(ModalCandidateIssue(path.hz, path.firstWindow, it)) }
+            val support = path.points.maxOf { abs(it.hz - path.hz) + maxOf(it.widthHz / 2, separationHz / 4) }
+            reasons.forEach { issues.add(ModalCandidateIssue(path.hz, path.firstWindow, it, support)) }
             reasons.isEmpty()
         }
         val reason = if (kept.isNotEmpty()) null else if (issues.any { it.reason in setOf(

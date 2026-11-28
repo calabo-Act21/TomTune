@@ -20,7 +20,7 @@ before = ui.snapshot()
 # Coherent injected mode: confirm, manual Next, then reset a confirmed draft on lug 2.
 ui.adb('shell', 'am', 'force-stop', 'com.tomtune.app')
 ui.adb('logcat', '-c')
-ui.adb('shell', 'am', 'start', '-W', '-n', 'com.tomtune.app/.MainActivity', '--ez', 'tomtune.injectedPcm', 'true')
+ui.adb('shell', 'am', 'start', '-W', '-n', 'com.tomtune.app/.MainActivity', '--ez', 'tomtune.injectedPcm', 'true', '--ez', 'tomtune.historicalComparison', 'true')
 ui.click('Floor tom 16″ · 3 vis par peau', True)
 ui.click('Commencer l’accordage'); ui.click('Commencer par la peau de frappe')
 for lug in (1, 2):
@@ -51,7 +51,7 @@ print('PASS coherent injected mode: confirmation enables Next, one press advance
 ui.adb('shell', 'am', 'force-stop', 'com.tomtune.app')
 ui.adb('logcat', '-c')
 ui.adb('shell', 'am', 'start', '-W', '-n', 'com.tomtune.app/.MainActivity',
-       '--ez', 'tomtune.injectedPcm', 'true', '--ez', 'tomtune.modeProbe', 'true')
+       '--ez', 'tomtune.injectedPcm', 'true', '--ez', 'tomtune.modeProbe', 'true', '--ez', 'tomtune.historicalComparison', 'true')
 ui.click('Floor tom 16″ · 3 vis par peau', True)
 ui.click('Commencer l’accordage'); ui.click('Commencer par la peau de frappe')
 deadline = time.monotonic() + 65

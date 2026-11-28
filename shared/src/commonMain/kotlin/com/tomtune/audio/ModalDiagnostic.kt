@@ -20,6 +20,7 @@ class ModalDiagnostic(
     private val rules: ModalRules = ModalRules(),
 ) {
     private val extractor = ModalTrajectoryExtractor(rules)
+    private val competition = ModalCompetition(rules)
     private val preparation = ModalPosition.entries.take(3).associateWith { mutableListOf<ModalObservation>() }
     internal var revision = 0L; private set
     private val series = StrikeSeries()
@@ -43,7 +44,7 @@ class ModalDiagnostic(
     private fun resetFamily() {
         preparation.values.forEach { it.clear() }; family = null; position = ModalPosition.MEASURE
         resetSeries(); trace("MODAL Reset context=$context")
-        trace("MODAL Rules adjacentCents=${rules.adjacentCents} cumulativeCents=${rules.cumulativeCents} noiseRatio=${rules.minimumNoiseRatio} concentration=${rules.minimumConcentration} matchCents=${rules.calibrationMatchCents} spreadCents=${rules.calibrationSpreadCents} familyRangeCents=${rules.familyRangeCents} contrast=${rules.minimumEdgeContrast} margin=${rules.minimumFamilyMargin} entryNeighborhoodHz=15.625 competition=half_power_overlap maximumWidthHz=${rules.maximumWidthHz}")
+        trace("MODAL Rules adjacentCents=${rules.adjacentCents} cumulativeCents=${rules.cumulativeCents} noiseRatio=${rules.minimumNoiseRatio} concentration=${rules.minimumConcentration} matchCents=${rules.calibrationMatchCents} spreadCents=${rules.calibrationSpreadCents} familyRangeCents=${rules.familyRangeCents} contrast=${rules.minimumEdgeContrast} margin=${rules.minimumFamilyMargin} entryNeighborhoodHz=15.625 pathCompetition=half_power_overlap familyCompetition=proximity_or_support_overlap resolutionHz=7.8125 maximumWidthHz=${rules.maximumWidthHz}")
     }
     fun command(command: String) {
         if (command == "reset_family") { resetFamily(); return }
@@ -60,9 +61,9 @@ class ModalDiagnostic(
     private fun identify() {
         val decision = ModalFamilyEvaluator(rules).evaluate(preparation)
         decision.candidates.forEach { c ->
-            trace("MODAL FamilyCandidate lowHz=${c.lowHz} highHz=${c.highHz} contrastLower=${c.contrastLower} contrastUpper=${c.contrastUpper} centerBandLowHz=${c.centerBandLowHz} centerBandHighHz=${c.centerBandHighHz} reasons=${c.reasons.joinToString(",")}")
+            trace("MODAL FamilyCandidate lowHz=${c.lowHz} highHz=${c.highHz} contrastLower=${c.contrastLower} contrastUpper=${c.contrastUpper} centerBandLowHz=${c.centerBandLowHz} centerBandHighHz=${c.centerBandHighHz} reasons=${c.reasons.joinToString(",")} edgeStatus=${c.edgeStatus} edgeReasons=${c.edgeReasons.joinToString(",")} contrastReasons=${c.contrastReasons.joinToString(",")} edgeDifferenceCents=${c.edgeDifferenceCents} validated=false")
             c.positions.forEach { p ->
-                trace("MODAL PositionEvidence lowHz=${c.lowHz} highHz=${c.highHz} position=${p.position} usable=${p.usableCaptures} frequencies=${p.frequencies.joinToString(",")} spreadCents=${p.spreadCents} ambiguous=${p.ambiguousObservations} energyLower=${p.energy?.lower} energyUpper=${p.energy?.upper} energySource=${p.energy?.source} centerState=${p.centreState}")
+                trace("MODAL PositionEvidence lowHz=${c.lowHz} highHz=${c.highHz} position=${p.position} usable=${p.usableCaptures} frequencies=${p.frequencies.joinToString(",")} recurrence=${p.frequencies.size}/${p.usableCaptures} spreadCents=${p.spreadCents} ambiguous=${p.ambiguousObservations} energyLower=${p.energy?.lower} energyUpper=${p.energy?.upper} energySource=${p.energy?.source} centerState=${p.centreState} reasons=${p.reasons.joinToString(",")}")
             }
         }
         family = decision.frequencyHz
@@ -71,7 +72,7 @@ class ModalDiagnostic(
     fun accept(impact: ImpactDiagnostic) {
         val extraction = extractor.extract(impact)
         extraction.issues.forEach { issue ->
-            trace("MODAL CandidateRejected strike=${impact.strikeId} candidateHz=${issue.hz} firstWindow=${issue.firstWindow} reason=${issue.reason}")
+            trace("MODAL CandidateRejected strike=${impact.strikeId} candidateHz=${issue.hz} firstWindow=${issue.firstWindow} reason=${issue.reason} supportHalfWidthHz=${issue.supportHalfWidthHz}")
         }
         extraction.trajectories.forEachIndexed { i, t ->
             trace("MODAL Trajectory strike=${impact.strikeId} index=$i hz=${t.hz} firstWindow=${t.firstWindow} coverage=${t.points.size} driftCents=${t.driftCents} travelCents=${t.travelCents} noiseRatio=${t.minimumNoiseRatio} lateFraction=${t.lateFraction} widthsHz=${t.points.map { it.widthHz }.joinToString(",")} frequencies=${t.points.map { it.hz }.joinToString(",")} powers=${t.points.map { it.power }.joinToString(",")} noiseRatios=${t.points.map { it.noiseRatio }.joinToString(",")} bandFractions=${t.points.map { it.bandFraction }.joinToString(",")}")
@@ -93,8 +94,7 @@ class ModalDiagnostic(
             if (anchor == null) rejection = ModalRejection.PREPARATION
             else {
                 val matches = extraction.trajectories.filter { abs(cents(it.hz, anchor)) <= rules.familyRangeCents }
-                val unresolved = extraction.issues.any { abs(cents(it.hz, anchor)) <= rules.familyRangeCents &&
-                    it.reason != ModalCandidateReason.NO_LATE_CONTINUITY }
+                val unresolved = extraction.issues.any { competition.concerns(it, anchor) }
                 when {
                     unresolved -> rejection = ModalRejection.COMPETING_MODES
                     matches.isEmpty() -> rejection = ModalRejection.FAMILY_MISSING

@@ -45,7 +45,9 @@ def summarize(text):
         row = {'run': run, 'generation': generation, 'impact': int(ordinal), 'frame': int(impact['frame']),
                'rate': int(impact['rate']), 'native_detection_frames': {}, 'paired': {}, 'native': {}}
         for config in ('lot0', 'current', 'band80_700'):
-            row['native_detection_frames'][config] = None if impact[config] == 'missed' else int(impact[config])
+            value = impact.get(config)
+            row['native_detection_frames'][config] = None if value in (None, 'missed') else int(value)
+            row.setdefault('enabled_configurations', []).extend([config] if value is not None else [])
             for phase in ('native', 'paired'):
                 selection = selections.get((run, generation, phase, config, ordinal))
                 row[phase][config] = selection

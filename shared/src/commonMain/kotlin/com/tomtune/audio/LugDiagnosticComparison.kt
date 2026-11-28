@@ -5,11 +5,12 @@ import com.tomtune.tuning.lugAnalysisParameters
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/** Three native detectors + analysis on a shared capture at the earliest union onset.
+/** A and B share the native A impact. Historical detectors + union-onset reanalysis are opt-in.
  * No target bias or change to A product events; optional B maintains its own diagnostic family.
  * The ring is trimmed to 400 ms after each block; no PCM leaves this object.
  */
 class LugDiagnosticComparison(private val modal: ModalDiagnostic? = null,
+    private val historicalComparison: Boolean = false,
     private val trace: (String) -> Unit) : StrikeAnalyzer {
     private val modalRevisions = mutableMapOf<Long, Long>()
     private val hops = ArrayDeque<CaptureHop>()
@@ -24,10 +25,13 @@ class LugDiagnosticComparison(private val modal: ModalDiagnostic? = null,
     }
     private data class Impact(val id: Long, var frame: Long, val native: MutableMap<String, Long> = mutableMapOf())
     private val configurations = linkedMapOf(
-        "lot0" to AnalysisParameters(),
         "current" to lugAnalysisParameters(),
-        "band80_700" to lugAnalysisParameters().copy(minHz = 80.0, maxHz = 700.0),
-    )
+    ).apply {
+        if (historicalComparison) {
+            put("lot0", AnalysisParameters())
+            put("band80_700", lugAnalysisParameters().copy(minHz = 80.0, maxHz = 700.0))
+        }
+    }
     private var ordinal = 0L
     private var rate = 0
     private var nextFrame: Long? = null
@@ -64,7 +68,7 @@ class LugDiagnosticComparison(private val modal: ModalDiagnostic? = null,
             trace("CMP Reset reason=pcm_discontinuity"); reset()
         }
         if (nextFrame == null) { bufferStart = block.startFrame; rate = block.sampleRate }
-        buffer.addAll(block.samples.toList())
+        if (historicalComparison) buffer.addAll(block.samples.toList())
         nextFrame = block.startFrame + block.samples.size
         val results = analyzers.mapValues { (_, analyzer) -> analyzer.accept(block) }
         completeImpacts()
@@ -76,14 +80,15 @@ class LugDiagnosticComparison(private val modal: ModalDiagnostic? = null,
         val count = (rate * .32).toInt()
         val completed = impacts.filter { it.frame + count <= nextFrame!! }
         for (impact in completed) {
+            trace("CMP Impact impact=${impact.id} frame=${impact.frame} rate=$rate pcmSeconds=${impact.frame.toDouble()/rate} " +
+                configurations.keys.joinToString(" ") { "$it=${impact.native[it] ?: "missed"}" })
+            if (!historicalComparison) continue
             val offset = (impact.frame - bufferStart).toInt()
             if (offset < 0 || offset + count > buffer.size) {
                 trace("CMP Incomplete impact=${impact.id} frame=${impact.frame} reason=buffer_gap")
                 continue
             }
             val samples = (offset until offset + count).map { buffer[it] }
-            trace("CMP Impact impact=${impact.id} frame=${impact.frame} rate=$rate pcmSeconds=${impact.frame.toDouble()/rate} " +
-                configurations.keys.joinToString(" ") { "$it=${impact.native[it] ?: "missed"}" })
             configurations.forEach { (name, params) ->
                 TomStrikeAnalyzer(params, diagnostic = { report ->
                     report.traceLines().forEach { detail ->

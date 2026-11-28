@@ -1,0 +1,55 @@
+OFFLINE ONLY: no physical PCM replay, no phone/emulator access, no APK assembled.
+Starting SHA: 3d26d6eefcef4ef3c5d51f830076b83288f7917c; clean and synchronized at start.
+Read AGENTS.md, SPEC.md, MESURE-MODALE.md, REPRISE-MODALE-2026-11-28.md.
+Gradle: JAVA_HOME=/private/tmp/tomtune-tools/jdk-17.0.21.1+2/Contents/Home
+GRADLE_USER_HOME=/private/tmp/tomtune-tools/gradle; ANDROID_HOME=/private/tmp/tomtune-tools/android-sdk
+Initial sandbox attempt: Gradle local socket Operation not permitted; authorized unsandboxed runs followed.
+Intermediate proof-serializer type inference compile error fixed with explicit Map<String, Any?>.
+Final JVM tests PASS: 45 tests, 8 suites, 0 failures/errors/skipped. See tests-jvm.log and tests-counts.json.
+TOMTUNE_MODAL_AUDIT_OUTPUT=/private/tmp/tomtune-modal-audit.json ./gradlew -Pmobile=false :shared:jvmTest --tests com.tomtune.audio.ModalCompetitionTest --tests com.tomtune.audio.ModalSynchronizedMetadataTest --tests com.tomtune.audio.ModalDiagnosticTest --tests com.tomtune.audio.ModalQualityTest --tests com.tomtune.audio.ModalReplayTest --tests com.tomtune.audio.ModalPhysicalMetadataTest --tests com.tomtune.session.MeasurementControllerTest --tests com.tomtune.tuning.TuningTest --console=plain
+Android compilation PASS: ./gradlew :composeApp:compileDebugKotlinAndroid --console=plain
+See compile-android.log. No assemble or install command executed.
+Rendering PASS: python3 tools/report_modal_audit.py decisions.json > TABLEAU.md (paths in this directory).
+The decisions.json is the pretty-printed Kotlin test output, not a Python decision calculation.
+
+$ python3 docs/lot2-3/preuves/reprise-modale-2026-11-28/verify-results.py
+PASS: reproducible summaries; 5/5/5 tops; 5/5/5 detections retained; 5/5/5 temporal matches; no other event; 11 candidates indeterminate; no light/firm; no gaps/overflow; closure recorded.
+exit=0
+
+$ python3 tools/check_modal_metadata.py
+PASS simulated metadata: render-frame cue preferred; no generation mixing; actual A confirmations; operator-only played ranks; duplicates, unmatched declared slots and outside events remain distinct; no acoustic accuracy inferred.
+PASS preparation cue tags stay separate from light/firm comparison blocks.
+PASS excluded retry generations cannot supply results; preparation retention is distinct from a B reading or rejection.
+exit=0
+
+$ python3 tools/check_mode_metadata.py
+PASS metadata counts, paired/native distinction, monotonic PCM cue association, out-of-slot event; no physical inference.
+PASS optional historical metadata: current-only and explicit historical traces parse without inventing detections.
+exit=0
+
+$ python3 docs/lot2-3/preuves/audit-candidats-modaux-2026-11-28/verify-results.py
+PASS: 15 usable attributed observations; 11 candidates; edge evidence insufficient independently of contrast; no removed baseline reason; 45 passing targeted tests; exact table reproduction; local links.
+exit=0
+
+$ python3 -m py_compile tools/report_modal_audit.py tools/summarize_mode_comparison.py tools/check_mode_metadata.py tools/verify_mode_comparison_android.py docs/lot2-3/preuves/audit-candidats-modaux-2026-11-28/verify-results.py
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/py_compile.py", line 215, in <module>
+    sys.exit(main())
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/py_compile.py", line 207, in main
+    compile(filename, doraise=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/py_compile.py", line 172, in compile
+    importlib._bootstrap_external._write_atomic(cfile, bytecode, mode)
+  File "<frozen importlib._bootstrap_external>", line 186, in _write_atomic
+PermissionError: [Errno 1] Operation not permitted: '/Users/camlaborde/Library/Caches/com.apple.python/Users/camlaborde/Workspace/TomTune/TomTune/tools/report_modal_audit.cpython-39.pyc.4383657776'
+exit=1
+
+Python cache initially outside sandbox: retry with PYTHONPYCACHEPREFIX=/private/tmp/tomtune-tools/pycache.
+$ PYTHONPYCACHEPREFIX=/private/tmp/tomtune-tools/pycache python3 -m py_compile tools/report_modal_audit.py tools/summarize_mode_comparison.py tools/check_mode_metadata.py tools/verify_mode_comparison_android.py docs/lot2-3/preuves/audit-candidats-modaux-2026-11-28/verify-results.py
+exit=0
+
+$ PYTHONPYCACHEPREFIX=/private/tmp/tomtune-tools/pycache git diff --check
+exit=0

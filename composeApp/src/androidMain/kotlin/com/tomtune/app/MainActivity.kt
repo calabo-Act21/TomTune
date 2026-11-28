@@ -43,7 +43,8 @@ class MainActivity : ComponentActivity() {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = KitModel(applicationContext,
                 applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0 && intent.getBooleanExtra("tomtune.injectedPcm", false), intent.getBooleanExtra("tomtune.lugProbe", false), intent.getBooleanExtra("tomtune.modeProbe", false),
-                applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0 && intent.getBooleanExtra("tomtune.modalDiagnostic", false)) as T
+                applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0 && intent.getBooleanExtra("tomtune.modalDiagnostic", false),
+                applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0 && intent.getBooleanExtra("tomtune.historicalComparison", false)) as T
         })[KitModel::class.java]
         if (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {
             val receiver = object : android.content.BroadcastReceiver() {
@@ -160,7 +161,7 @@ private class PermissionPcmSource(private val context: android.content.Context) 
 }
 
 private class KitModel(context: android.content.Context, val injectedPcm: Boolean, lugProbe: Boolean, modeProbe: Boolean,
-    modalDiagnostic: Boolean) : ViewModel() {
+    modalDiagnostic: Boolean, historicalComparison: Boolean) : ViewModel() {
     private val traceRun = System.nanoTime()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val catalogue = readVisualCatalogue(context)
@@ -172,8 +173,7 @@ private class KitModel(context: android.content.Context, val injectedPcm: Boolea
             { diagnosticPosition() }, { diagnosticLug() }) else source
         tuning = TuningController(input, scope, { session, reference ->
             controller.finishTuning(session, reference, System.currentTimeMillis())
-        }, diagnosticComparison = context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0,
-            modalDiagnostic = modalDiagnostic, diagnosticClockNanos = System::nanoTime,
+        }, modalDiagnostic = modalDiagnostic, historicalComparison = historicalComparison, diagnosticClockNanos = System::nanoTime,
             trace = { detail ->
             if (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0)
                 android.util.Log.i("TomTuneTrace", "LUG run=$traceRun input=${if (injectedPcm) "injected" else "microphone"} $detail")
