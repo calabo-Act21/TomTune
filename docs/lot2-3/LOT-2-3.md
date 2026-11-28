@@ -1,5 +1,7 @@
 # TomTune — Accordage complet d’un tom sur Android
 
+**Essai physique du correctif :** le [nouvel essai synchronisé](ESSAI-MODAL-CORRIGE-2026-11-28.md) conserve onze captures de préparation, mais n’identifie aucune famille. Quinze coups déclarés ; détections 3/3/5, attributions temporelles 0/0/5. Centre repris après une tentative non jouée, explicitement exclue. Aucun bloc léger/franc. B reste en diagnostic ; kits préservés et micro arrêté.
+
 **Correctif après l’essai modal :** voir la [qualité par trajectoire et le contraste borné](CORRECTION-PREPARATION-MODALE-2026-11-28.md). Le rejeu des métadonnées conserve les candidats indépendants, sans rejouer le PCM physique. La préparation reste indéterminée ; pas d’activation de B ni de nouvel essai demandé.
 
 **Essai physique du 28 novembre 2026 :** le [test modal sur floor tom 14″ / 8 vis](ESSAI-MODAL-FLOOR14-2026-11-28.md) échoue dès la préparation : quinze observations nettes rejetées par B, aucune famille identifiée. Une garde sur des trajectoires secondaires larges rejette la frappe entière. Les deux blocs de dix coups ne sont pas lancés ; B reste en diagnostic. Kits inchangés, microphone arrêté.

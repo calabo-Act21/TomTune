@@ -1,0 +1,60 @@
+{
+  "source": "operator-declared",
+  "date": "2026-11-28",
+  "physicalTrial": true,
+  "setup": "Pixel and floor tom 14 inch / 8 lugs ready; opposite head damped; phone fixed like prior trial, confirmed by owner",
+  "independentComparator": "not supplied; previous answer none",
+  "blocks": {
+    "prep_edge1": {
+      "played_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "declaration": "5 coups, un par top, sans incident",
+      "physicalPosition": "lug1",
+      "validGenerations": [
+        "6"
+      ]
+    },
+    "prep_edge2": {
+      "played_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "declaration": "Oui, 5 tops vus et 5 coups joués",
+      "physicalPosition": "lug5",
+      "validGenerations": [
+        "15"
+      ]
+    },
+    "prep_center": {
+      "played_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "validGenerations": [
+        "27"
+      ],
+      "declaration": "Oui, 5 coups joués, sans incident",
+      "oppositeHeadDamped": true,
+      "physicalPosition": "center"
+    }
+  },
+  "timingCaveat": "Current detector emits 3 detections per 5 declared preparation strikes at both edges; no events in original [-0.15,+1.2] top windows; operator confirms five visual tops and five played strikes. Cause of timing mismatch undetermined.",
+  "invalidSequences": {
+    "prep_center_attempt1": {
+      "played": 0,
+      "declaration": "Pas vu le départ au centre ; les deux séries au bord sont OK",
+      "validForPhysicalPreparation": false
+    }
+  }
+}

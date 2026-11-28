@@ -1,0 +1,6 @@
+{
+  "kitsByteIdenticalBeforeAfter": true,
+  "recordAudioAppOps": "Uid mode: RECORD_AUDIO: foreground\nRECORD_AUDIO: allow; time=+3m26s650ms ago; duration=+23s104ms",
+  "recordAudioRunning": false,
+  "apkSha256": "69a9027b42771283e81f9327b80caba23feb5a1d097971d308d87d4172db90dc"
+}

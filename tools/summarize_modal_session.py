@@ -63,10 +63,14 @@ def summarize(text, operator=None):
         rows.append(row)
     blocks = {}
     for block in ('prep_edge1', 'prep_edge2', 'prep_center', 'light', 'firm'):
-        declared = operator.get('blocks', {}).get(block, {}).get('played_ordinals')
+        declaration = operator.get('blocks', {}).get(block, {})
+        valid_generations = declaration.get('validGenerations')
+        def valid(generation):
+            return valid_generations is None or generation in valid_generations
+        declared = declaration.get('played_ordinals')
         declared = sorted(set(declared)) if isinstance(declared, list) else None
-        observed = [r for r in rows if r.get('block') == block]
-        block_cues = {key[-1] for key in cues if key[-2] == block}
+        observed = [r for r in rows if r.get('block') == block and valid(r['generation'])]
+        block_cues = {key[-1] for key in cues if key[-2] == block and valid(key[1])}
         configs = {}
         for config in ('A', 'B'):
             accepted = [r for r in observed if r.get(config, {}).get('hz') not in (None, 'null')]
@@ -75,11 +79,14 @@ def summarize(text, operator=None):
                 stable = [r for r in observed if 'A_confirmed' in r]
             stable_ranks = [declared.index(r['ordinal']) + 1 for r in stable if declared and r['ordinal'] in declared]
             hz_values = [float(r[config]['hz']) for r in accepted]
+            preparation = [r for r in observed if config == 'B' and r.get('B', {}).get('reason') == 'PREPARATION']
+            rejected = [r for r in observed if r not in accepted and r not in preparation]
             configs[config] = {
                 'accepted_in_temporal_slots': len(accepted),
-                'diagnostic_abstentions' if config == 'B' else 'terminal_rejections': len(observed) - len(accepted),
-                'reasons': dict(Counter(r.get(config, {}).get('reason', 'no_terminal_result') for r in observed if r.get(config, {}).get('hz') in (None, 'null'))),
-                'rejected_in_temporal_slots': len(observed) - len(accepted),
+                'diagnostic_abstentions' if config == 'B' else 'terminal_rejections': len(rejected),
+                'preparation_observations': len(preparation),
+                'reasons': dict(Counter(r.get(config, {}).get('reason', 'no_terminal_result') for r in rejected)),
+                'rejected_in_temporal_slots': len(rejected),
                 'first_stable_declared_rank': min(stable_ranks, default=None),
                 'stable_rank_caveat': 'conditional_on_operator_attribution; multiple/late events need review',
                 'spread_cents': 1200 * math.log2(max(hz_values) / min(hz_values)) if hz_values else None,
@@ -88,6 +95,7 @@ def summarize(text, operator=None):
             }
         blocks[block] = {
             'played_ordinals_operator': declared, 'cue_ordinals': sorted(block_cues),
+            'valid_generations_operator': valid_generations,
             'detected_in_temporal_slots': len(observed),
             'declared_slots_without_detection': [i for i in declared if not any(r['ordinal'] == i for r in observed)] if declared is not None else None,
             'multiple_detection_slots': [i for i in block_cues if sum(r['ordinal'] == i for r in observed) > 1],

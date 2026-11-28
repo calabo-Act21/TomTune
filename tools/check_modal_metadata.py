@@ -33,3 +33,16 @@ prep = summarize(text.replace('block=light', 'block=prep_edge1'), {'blocks': {'p
 assert prep['blocks']['prep_edge1']['detected_in_temporal_slots'] == 2
 assert prep['blocks']['light']['detected_in_temporal_slots'] == 0
 print('PASS preparation cue tags stay separate from light/firm comparison blocks.')
+
+# A repeated central sequence with the same ordinals must not inherit confirmations
+# from an attempt the operator excluded. PREPARATION keeps data, without a B reading.
+repeat = text.replace('block=light', 'block=prep_center')
+repeat += '\n' + repeat.replace('generation=2 ', 'generation=4 ').replace('hz=184 ready=true', 'hz=null ready=false').replace('reason=null', 'reason=PREPARATION')
+filtered = summarize(repeat, {'blocks': {'prep_center': {'played_ordinals': [1, 2], 'validGenerations': ['4']}}})['blocks']['prep_center']
+assert filtered['detected_in_temporal_slots'] == 2
+assert filtered['configurations']['B']['first_stable_declared_rank'] is None
+assert filtered['configurations']['B']['preparation_observations'] == 2
+assert filtered['configurations']['B']['diagnostic_abstentions'] == 0
+assert filtered['configurations']['B']['rejected_in_temporal_slots'] == 0
+assert filtered['configurations']['B']['accepted_in_temporal_slots'] == 0
+print('PASS excluded retry generations cannot supply results; preparation retention is distinct from a B reading or rejection.')

@@ -157,3 +157,5 @@ Au lot 1, un agent par défaut. Suivre la validation légère décrite dans le b
 - [Filament](https://github.com/google/filament)
 - [RealityKit](https://developer.apple.com/documentation/realitykit)
 - [Tune-Bot — guide d’accordage](https://tune-bot.com/tuning-guide/)
+
+Le [nouvel essai physique du correctif](docs/lot2-3/ESSAI-MODAL-CORRIGE-2026-11-28.md) conserve onze captures et évalue les bornes centrales, mais ne prépare aucune famille. Les événements des bords restent hors fenêtres des tops malgré cinq coups déclarés à chaque position ; les cinq coups du centre repris sont attribuables. B reste en diagnostic et les conseils de serrage restent différés.

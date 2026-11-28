@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "4cffd6f378806f649beb50a43fc33495a453fd1c",
+  "apkSha256": "69a9027b42771283e81f9327b80caba23feb5a1d097971d308d87d4172db90dc",
+  "worktreeDirty": false,
+  "apkPath": "/Users/camlaborde/Workspace/TomTune/TomTune/composeApp/build/outputs/apk/debug/composeApp-debug.apk",
+  "purpose": "single corrected modal physical trial; synchronized preparation",
+  "audioParametersChanged": false,
+  "installedShaMatches": true,
+  "compatibleCertificate": true,
+  "kitsByteIdenticalAfterInstall": true
+}
