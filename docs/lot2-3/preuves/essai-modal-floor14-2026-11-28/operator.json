@@ -1,0 +1,102 @@
+{
+  "source": "operator-declared",
+  "physicalTrial": true,
+  "instrument": "floor tom 14 inches / 8 lugs, batter head",
+  "setupConfirmed": true,
+  "oppositeHeadDamped": true,
+  "phoneStandApproxCm": 10,
+  "strikeDistanceFromRimApproxCm": 2.5,
+  "independentTuner": false,
+  "preparation": {
+    "edge1": {
+      "played": 5,
+      "declaration": "5 coups faits",
+      "extraOrIncident": "not reported",
+      "attribution": "manual preparation, no synchronized tops; physical strike timestamps not established",
+      "diagnosticKeys": [
+        {
+          "generation": 3,
+          "strike": 22
+        },
+        {
+          "generation": 3,
+          "strike": 23
+        },
+        {
+          "generation": 3,
+          "strike": 24
+        },
+        {
+          "generation": 3,
+          "strike": 25
+        },
+        {
+          "generation": 3,
+          "strike": 26
+        }
+      ],
+      "mappingBasis": "five prominent observations in the corresponding preparation interval, consistent with operator declaration; not independently timestamped"
+    },
+    "edge2": {
+      "played": 5,
+      "physicalLug": 5,
+      "declaration": "5. coups faits",
+      "extraOrIncident": "not reported",
+      "attribution": "manual preparation, no synchronized tops; physical timestamps not established",
+      "diagnosticKeys": [
+        {
+          "generation": 6,
+          "strike": 1
+        },
+        {
+          "generation": 6,
+          "strike": 2
+        },
+        {
+          "generation": 6,
+          "strike": 3
+        },
+        {
+          "generation": 6,
+          "strike": 4
+        },
+        {
+          "generation": 6,
+          "strike": 5
+        }
+      ],
+      "mappingBasis": "five prominent observations in the corresponding preparation interval, consistent with operator declaration; not independently timestamped"
+    },
+    "center": {
+      "played": 5,
+      "declaration": "5. coups faits",
+      "oppositeHeadDamped": true,
+      "extraOrIncident": "not reported",
+      "attribution": "manual preparation, no synchronized tops; physical timestamps not established",
+      "diagnosticKeys": [
+        {
+          "generation": 6,
+          "strike": 6
+        },
+        {
+          "generation": 6,
+          "strike": 7
+        },
+        {
+          "generation": 6,
+          "strike": 8
+        },
+        {
+          "generation": 6,
+          "strike": 9
+        },
+        {
+          "generation": 6,
+          "strike": 10
+        }
+      ],
+      "mappingBasis": "five prominent observations in the corresponding preparation interval, consistent with operator declaration; not independently timestamped"
+    }
+  },
+  "blocks": {}
+}

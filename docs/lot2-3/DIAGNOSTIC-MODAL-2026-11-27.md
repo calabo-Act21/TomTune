@@ -1,5 +1,7 @@
 # Diagnostic modal Android — 27 novembre 2026
 
+**Suite du 28 novembre 2026 :** l’[essai physique du floor tom 14″ / 8 vis](ESSAI-MODAL-FLOOR14-2026-11-28.md) a été effectué avec cet APK précis. Il ne valide pas B : la préparation est bloquée par les rejets globaux de trajectoires larges. L’état « en attente » ci-dessous décrit la livraison préparatoire, conservée comme historique.
+
 **Candidat B implémenté en diagnostic ; activation produit et validation physique en attente.** À la demande du propriétaire, cette intervention prépare uniquement l’APK et la recette. Aucun essai sur le Pixel, aucune installation sur le téléphone, aucun nouveau résultat acoustique réel. Les résultats ci-dessous proviennent de PCM synthétique en mémoire, de métadonnées simulées et de l’émulateur Android.
 
 Base effective : `codex/lot2-3-android` à `b1ca4383ae24af467135280990d5577a9187ea5b`. Les modifications documentaires déjà présentes ont été conservées et le [complément fourni](MESURE-MODALE.md) reste une copie identique. Le prompt de sa section 6 a été exécuté après demande explicite du propriétaire. Le point de comparaison physique demeure l’[essai floor tom du 26 novembre](ESSAI-FLOOR14-2026-11-26.md), réalisé avec l’APK source `78ccc89`.

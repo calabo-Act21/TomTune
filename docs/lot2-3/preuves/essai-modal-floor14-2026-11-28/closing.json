@@ -1,0 +1,12 @@
+{
+  "kitsByteIdentical": true,
+  "referenceAndGlobalMeasurementWritten": false,
+  "nextPressed": false,
+  "recordAudioRunning": false,
+  "appops": "Uid mode: RECORD_AUDIO: foreground\nRECORD_AUDIO: allow; time=+4m13s693ms ago; duration=+2m51s111ms\n",
+  "physicalTrialCompletedAtPreparation": true,
+  "twoTenStrokeBlocks": "not run: B preparation rejected all 15 candidate observations; no family initialized",
+  "lug1Lug2Lug1": "not run: prerequisite failed",
+  "calculationThresholdsChanged": false,
+  "newApkBuiltDuringTrial": false
+}

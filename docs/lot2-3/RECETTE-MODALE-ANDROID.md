@@ -1,5 +1,7 @@
 # Recette locale modale — Pixel, à exécuter ultérieurement
 
+**Exécution du 28 novembre 2026 :** voir l’[essai physique](ESSAI-MODAL-FLOOR14-2026-11-28.md). La préparation a été testée aux deux bords et au centre ; aucune famille B n’a été identifiée. Les étapes comparatives suivantes n’ont pas été exécutées. La recette ci-dessous reste le protocole de référence pour un prochain candidat ; elle n’est pas une validation acquise.
+
 **Préparée uniquement. Aucun essai physique exécuté dans l’intervention du 27 novembre 2026.** Le propriétaire a demandé l’APK et cette recette. Un seul APK pour toute la future session ; aucune modification de paramètres entre les blocs. [Rapport et hypothèses figées](DIAGNOSTIC-MODAL-2026-11-27.md), [identité de l’APK](preuves/mesure-modale/livraison.json).
 
 ## Installation et entrée debug

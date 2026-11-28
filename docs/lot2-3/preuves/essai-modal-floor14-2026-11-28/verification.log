@@ -1,0 +1,14 @@
+Physical modal preparation verification — 2026-11-28
+Metadata only, no PCM replay.
+15 operator-declared strikes; 15 manually attributed prominent observations, no synchronized stroke timestamps.
+B COMPETING_MODES: 5 edge1, 5 edge2, 5 center.
+Broad-track whole-impact guard sufficient in all 15; other passing-width trajectories coexist.
+Preparation counts [0,0,0]; no MODAL Evidence, no family locked.
+A accepts 11 of these observations; 4 rejections. No acoustic identity inferred.
+36 current native detections total, 21 outside the attributed set remain unassigned.
+No ACQ Gap or QueueOverflow. No Next.
+Native top sequences, ten-hit comparison blocks and lug-return: not run.
+Microphone stopped; kit snapshot byte-identical before installation and after abandon.
+Installed APK identity matched clean source a5eafb5 and SHA-256 3d3f89152e1c5242ec4a00e60b9f34cd9dbc1aec4cfa6a35b621136c902d298c.
+10 report links verified. Python helper py_compile passed. git diff --check passed.
+No Android changes, no new APK, no JVM/Android rerun, no merge or push.

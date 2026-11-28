@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-28",
+  "source": "physical microphone trial",
+  "device": "Pixel 9 Pro XL",
+  "android": "17",
+  "api": 37,
+  "instrument": "floor tom 14 inches, 8 lugs, batter head",
+  "setupOperatorConfirmed": "opposite head fixed dampening; stand-mounted phone approx 10cm; strike point approx 2.5cm from rim",
+  "independentTuner": false,
+  "installedApkSha256": "3d3f89152e1c5242ec4a00e60b9f34cd9dbc1aec4cfa6a35b621136c902d298c",
+  "embeddedBuildInfo": "sourceCommit=a5eafb520a52f2892c9759334bd01e019c355599\nworktreeDirty=false\n",
+  "compatibleSignature": true,
+  "kitsUnchangedAfterInstall": true
+}
