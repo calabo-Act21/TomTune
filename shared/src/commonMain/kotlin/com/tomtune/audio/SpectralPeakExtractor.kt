@@ -4,7 +4,7 @@ import kotlin.math.*
 
 /** FFT extraction independent of frequency selection. Diagnostic evidence never changes A eligibility. */
 internal data class Peak(val hz: Double, val power: Double, val noiseRatio: Double = 0.0, val bandFraction: Double = 0.0, val widthHz: Double = 0.0)
-internal data class Spectrum(val peaks: List<Peak>, val concentration: Double, val observed: List<Peak> = peaks)
+internal data class Spectrum(val peaks: List<Peak>, val concentration: Double, val observed: List<Peak> = peaks, val energyCells: List<DiagnosticEnergyCell> = emptyList())
 internal object SpectralPeakExtractor {
     fun spectrum(samples: List<Float>, rate: Int, start: Double, parameters: AnalysisParameters, observe: Boolean): Spectrum {
         // 128 ms Hann windows resampled to 8 kHz; 4096-point zero-padded FFT.
@@ -76,7 +76,12 @@ internal object SpectralPeakExtractor {
         local.sortedByDescending { power[it] }.take(6).forEach { bin -> for (j in (bin - 4).coerceAtLeast(0)..(bin + 4).coerceAtMost(power.lastIndex)) covered[j] = true }
         val total = power.sum()
         val concentration = power.indices.filter { covered[it] }.sumOf { power[it] } / total.coerceAtLeast(1e-20)
-        return Spectrum(peaks, concentration, observed)
+        val cells = if (!observe) emptyList() else (lo..hi step 4).map { first ->
+            val last = minOf(first + 3, hi)
+            DiagnosticEnergyCell((first - .5) * 8000 / size, (last + .5) * 8000 / size,
+                (first..last).sumOf { power[it] } / bandPower)
+        }
+        return Spectrum(peaks, concentration, observed, cells)
     }
 
     private fun fft(re: DoubleArray, im: DoubleArray) {

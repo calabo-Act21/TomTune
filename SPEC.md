@@ -76,6 +76,8 @@ Le [rapport du diagnostic Android](docs/lot2-3/DIAGNOSTIC-MODAL-2026-11-27.md) d
 
 L’[essai physique du 28 novembre 2026](docs/lot2-3/ESSAI-MODAL-FLOOR14-2026-11-28.md) ne valide pas B : sa préparation rejette les quinze observations retenues avant de comparer le contraste bord/centre. La règle d’ambiguïté appliquée à toute la frappe doit être revue à partir des trajectoires concernées ; aucune activation produit ni modification des seuils pendant cet essai.
 
+Le [correctif et rejeu de décision](docs/lot2-3/CORRECTION-PREPARATION-MODALE-2026-11-28.md) appliquent ensuite les contrôles par trajectoire et un contraste central borné. Le rejet global est corrigé, mais le corpus reste indéterminé : dispersion à la vis 5 et borne centrale trop large. B reste en diagnostic ; aucun nouvel essai Pixel ni nouvel APK d’essai livré sur cette seule base.
+
 Après validation acoustique de la mesure locale, l’ordre produit devient **égaliser chaque peau avec un repère temporaire mesuré sur cette peau, puis vérifier la hauteur du fût entier avec les deux peaux libres**. Les sections D et E du complément définissent cette évolution et le futur plan de correction par passes ; elles feront évoluer ACC-02, ACC-03 et les conseils décrits ci-dessous lors de leur mise en service. Les coefficients ×1,50 et ×1,85 restent des indications de réglage global et ne déterminent pas le mode acoustique. Distinguer stabilité d’une vis, tolérance d’égalisation entre vis et plage musicale du fût. Le plan par passes et les fractions de tour ne font pas partie du premier jalon de diagnostic. Ces évolutions sont spécifiées, pas encore implémentées ni validées sur le tom.
 
 ### Capture, choix de fréquence et stabilité

@@ -42,7 +42,7 @@ class LugDiagnosticComparison(private val modal: ModalDiagnostic? = null,
                 else trace("MODAL StaleImpact strike=${report.strikeId} reason=preparation_or_context_changed")
             }
             val impactId = nativeIds.remove(name to report.strikeId)
-            report.traceLines().forEach { detail ->
+            report.traceLines(includeSpectralEvidence = name == "current" && modal != null).forEach { detail ->
                 trace("CMP phase=native config=$name impact=$impactId nativeStrike=${report.strikeId} frame=${report.frame} rate=${report.rate} $detail")
             }
         }, onset = { onset ->

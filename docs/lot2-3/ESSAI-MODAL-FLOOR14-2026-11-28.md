@@ -1,5 +1,7 @@
 # Essai modal du floor tom 14″ / 8 vis — 28 novembre 2026
 
+**Suite logicielle :** la [correction et le rejeu des décisions sur ces métadonnées](CORRECTION-PREPARATION-MODALE-2026-11-28.md) sont documentés séparément. Ce rapport conserve les résultats de l’APK physique original, sans les remplacer par ceux du rejeu.
+
 **Le candidat B échoue dès la préparation : aucune famille identifiée.** Le propriétaire déclare cinq frappes près de la vis 1, cinq près de la vis 5 opposée, puis cinq au centre, avec la peau opposée toujours étouffée. Les quinze observations nettes retenues dans ces intervalles sont toutes rejetées par B avec `COMPETING_MODES`. La commande d’identification constate **`counts=[0, 0, 0]`** : le calcul du contraste bord/centre n’est jamais atteint.
 
 La règle de rejet sur la largeur d’un pic est appliquée à **toute la frappe** dès qu’une trajectoire dépasse 18 Hz de largeur à mi-puissance. Une telle trajectoire est présente dans chacun des quinze événements, alors que d’autres trajectoires passent cette garde. Cela fournit une cause suffisante aux quinze rejets ; d’autres règles d’ambiguïté peuvent aussi intervenir. Ces résultats n’établissent pas quelle famille acoustique est pertinente près d’une vis.

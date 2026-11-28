@@ -1,5 +1,7 @@
 # TomTune — Accordage complet d’un tom sur Android
 
+**Correctif après l’essai modal :** voir la [qualité par trajectoire et le contraste borné](CORRECTION-PREPARATION-MODALE-2026-11-28.md). Le rejeu des métadonnées conserve les candidats indépendants, sans rejouer le PCM physique. La préparation reste indéterminée ; pas d’activation de B ni de nouvel essai demandé.
+
 **Essai physique du 28 novembre 2026 :** le [test modal sur floor tom 14″ / 8 vis](ESSAI-MODAL-FLOOR14-2026-11-28.md) échoue dès la préparation : quinze observations nettes rejetées par B, aucune famille identifiée. Une garde sur des trajectoires secondaires larges rejette la frappe entière. Les deux blocs de dix coups ne sont pas lancés ; B reste en diagnostic. Kits inchangés, microphone arrêté.
 
 **Diagnostic préparé le 27 novembre 2026 :** le prompt modal a ensuite été exécuté à la demande du propriétaire. Voir le [rapport d’implémentation](DIAGNOSTIC-MODAL-2026-11-27.md) et la [recette Pixel préparée](RECETTE-MODALE-ANDROID.md). B reste en diagnostic ; aucun nouvel essai physique ni activation produit.

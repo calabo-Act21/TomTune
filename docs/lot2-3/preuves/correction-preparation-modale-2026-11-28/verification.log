@@ -1,0 +1,17 @@
+Verification — modal preparation correction, 2026-11-28
+Start: 14d6f03724d99ed1fd7b743c45beb44699d5c276; initially clean and synchronized with origin.
+Runtime and metadata replay call the same Kotlin extractor and family evaluator.
+Source metadata and operator manifest unchanged relative to 14d6f03; input digests stored in inputs.json.
+15 physical observation groups replayed as METADATA ONLY, not PCM.
+Main low-frequency group retains five trajectories at each edge, zero qualified central trajectory on five usable captures.
+Edge 2 dispersion 56.44584485915508 cents, kept as one group without selecting a favourable subset or frequency mean.
+Central energy enclosure [0, 0.6880669110139177]; guaranteed contrast 1.1471698971734758, upper unbounded.
+Global decision indeterminate, no winning frequency fixed in code.
+Targeted injected PCM: independent broad rival, near-candidate merge/crossing, weak central mode, inadequate central capture.
+Bound controls: no double subtraction, no absence inferred from inconsistent or incomplete summaries; contrast margin and tied candidates.
+75 JVM, 64 shared Android, 2 app Android tests: zero failures/errors/skips.
+Existing A identity/frozen-lot0, onset, stability, context and manual Next tests retained and passing.
+Debug build successful; working-tree verification artifact not delivered or installed.
+No new Pixel or emulator session; no new physical acoustic result; no PCM export.
+Previously delivered APK restored unchanged at normal path, SHA-256 3d3f89152e1c5242ec4a00e60b9f34cd9dbc1aec4cfa6a35b621136c902d298c.
+71 local Markdown links verified; git diff --check passed.

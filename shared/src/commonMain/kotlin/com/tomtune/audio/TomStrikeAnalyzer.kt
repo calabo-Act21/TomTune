@@ -131,7 +131,7 @@ class TomStrikeAnalyzer(private val parameters: AnalysisParameters = AnalysisPar
                     attack.maxOfOrNull { abs(it.toDouble()) } ?: 0.0, clipped,
                     windows.mapIndexed { index, w -> DiagnosticWindow(starts[index], w.concentration,
                         w.observed.map { p -> DiagnosticPeak(p.hz, p.power,
-                            10 * log10(p.power / w.observed.maxOf { it.power }), p in w.peaks, p.noiseRatio, p.bandFraction, p.widthHz) }) },
+                            10 * log10(p.power / w.observed.maxOf { it.power }), p in w.peaks, p.noiseRatio, p.bandFraction, p.widthHz) }, w.energyCells) },
                     seeds.map { hz ->
                         val matches = windows.map { w -> w.observed.minByOrNull { abs(1200 * log2(it.hz / hz)) }
                             ?.takeIf { abs(1200 * log2(it.hz / hz)) <= 35 } }

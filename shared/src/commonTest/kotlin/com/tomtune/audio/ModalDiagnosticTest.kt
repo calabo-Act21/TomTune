@@ -7,7 +7,7 @@ import kotlin.test.*
 
 class ModalDiagnosticTest {
     private fun peak(hz: Double, fraction: Double = .6, noise: Double = 100.0, eligible: Boolean = true) =
-        DiagnosticPeak(hz, fraction * 100, -1.0, eligible, noise, fraction)
+        DiagnosticPeak(hz, fraction * 100, -1.0, eligible, noise, fraction, 12.0)
     private fun report(rows: List<List<DiagnosticPeak>>, clipped: Double = 0.0) = ImpactDiagnostic(
         1, 0, 8000, .1, .5, clipped,
         rows.mapIndexed { i, peaks -> DiagnosticWindow(listOf(.020, .084, .148)[i], .9, peaks) },
@@ -72,7 +72,7 @@ class ModalDiagnosticTest {
         assertFalse(latest.ready); assertEquals(184.0, latest.stableHz); assertEquals(0, latest.count)
         engine.accept(steady())
         assertFalse(latest.ready); assertEquals(1, latest.count)
-        assertTrue(lines.any { "contrast=" in it && "MODAL Evidence" in it })
+        assertTrue(lines.any { "contrastLower=" in it && "MODAL FamilyCandidate" in it })
     }
     @Test fun preparationSeparatesWithinPositionStabilityFromRealDifferencesBetweenLugs() {
         var latest = ModalDisplay()

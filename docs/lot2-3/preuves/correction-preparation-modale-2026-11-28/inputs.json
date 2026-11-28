@@ -1,0 +1,8 @@
+{
+  "baseCommit": "14d6f03724d99ed1fd7b743c45beb44699d5c276",
+  "kind": "metadata decision replay, NOT physical PCM replay",
+  "inputs": {
+    "docs/lot2-3/preuves/essai-modal-floor14-2026-11-28/metadata.log": "053cf08554936ce5228ace91457907fc91fc862bde2c0391e8bc9a0b2c467c08",
+    "docs/lot2-3/preuves/essai-modal-floor14-2026-11-28/operator.json": "89742ab0e75f01150417f6fc354eeec7f428b9f20253eb04872065dfaa85a15d"
+  }
+}
